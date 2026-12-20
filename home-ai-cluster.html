@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Home AI Cluster: how Kyle LeBlanc scaled a private AI agent system from one laptop to three machines over 2.5 Gb Ethernet, with a GPU video node and an overnight server.">
+<meta name="theme-color" content="#04050C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Home AI Cluster | Kyle LeBlanc case study</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,50..125,100..900;1,50..125,100..900&family=Chakra+Petch:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+:root{
+  color-scheme:dark;
+  --void:#04050C; --panel:#0A0D1A; --panel-2:#10142A; --line:#232A4D;
+  --text:#EEF2FF; --soft:#C9D1F5; --dim:#8D97C4;
+  --cyan:#00F0FF; --violet:#8A5CFF; --pink:#FF2A6D; --amber:#FFB800; --yellow:#FCEE0A;
+  --grad:linear-gradient(100deg,#00F0FF 0%,#8A5CFF 38%,#FF2A6D 70%,#FFB800 100%);
+  --display:"Saira","Arial Narrow",Impact,sans-serif;
+  --body:"Chakra Petch","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --cut:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:72px}
+body{background:var(--void);color:var(--text);font-family:var(--body);font-size:1.0625rem;line-height:1.6;overflow-x:clip}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+::selection{background:var(--pink);color:#fff}
+
+/* atmosphere */
+.atmo{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(60vw 50vh at 85% 10%,rgba(138,92,255,.20),transparent 70%),
+    radial-gradient(50vw 50vh at 5% 70%,rgba(255,42,109,.13),transparent 70%),
+    radial-gradient(45vw 40vh at 70% 95%,rgba(0,240,255,.10),transparent 70%)}
+.atmo::after{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:linear-gradient(rgba(35,42,77,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(35,42,77,.55) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 80%)}
+.scan{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.07;background:repeating-linear-gradient(0deg,#000 0 1px,transparent 1px 3px)}
+
+/* HUD */
+.hud{position:fixed;left:0;right:0;top:0;z-index:40;padding:env(safe-area-inset-top,0px) clamp(16px,4vw,48px) 0;
+  background:linear-gradient(rgba(4,5,12,.92),rgba(4,5,12,.72));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hud-row{display:flex;align-items:center;justify-content:space-between;gap:16px;height:46px;
+  font-family:var(--mono);font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.hud b{color:var(--text);font-weight:700}
+.hud a{text-decoration:none;color:var(--dim);transition:color .3s}
+.hud a:hover{color:var(--cyan)}
+#chapter{display:none;color:var(--cyan);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (min-width:1280px){#chapter{display:block}}
+.hud .right{display:flex;gap:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{height:2px;background:var(--line);margin-inline:calc(clamp(16px,4vw,48px)*-1)}
+.bar i{display:block;height:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(0);will-change:transform}
+
+.wrap{position:relative;z-index:1;max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,48px)}
+.mono{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+
+/* cut-corner panel */
+.cut{padding:1px;background:var(--edge,var(--line));
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.cut>.in{position:relative;height:100%;background:var(--panel);padding:clamp(18px,3vw,30px);overflow:hidden;
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-stretch:112%;font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.8125rem;
+  text-decoration:none;padding:13px 22px;border:0;cursor:pointer;color:#05060D;background:var(--grad);background-size:220% 100%;background-position:0 0;
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:background-position .6s var(--ease),transform .5s var(--spring)}
+.btn:hover{background-position:100% 0}
+.btn:active{transform:scale(.96);transition-duration:.12s}
+.btn.ghost{background:var(--panel-2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{color:var(--cyan)}
+.btn[disabled]{opacity:.55;cursor:progress}
+
+/* HEADER */
+.top{position:relative;z-index:1;padding:clamp(110px,18vw,170px) clamp(16px,4vw,48px) clamp(40px,6vw,72px)}
+.top-in{max-width:1200px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px 40px;align-items:end}
+.boot{font-family:var(--mono);font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);display:flex;flex-direction:column;gap:2px;margin-bottom:14px}
+.boot span:last-child{color:var(--yellow)}
+h1{margin:0;font-family:var(--display);font-weight:900;font-style:italic;font-stretch:50%;text-transform:uppercase;
+  font-size:clamp(4rem,15vw,11rem);line-height:.82;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em}
+.role{font-family:var(--display);font-stretch:118%;font-weight:700;text-transform:uppercase;letter-spacing:.2em;font-size:clamp(.8rem,1.6vw,1.05rem);margin-top:18px;color:var(--soft)}
+.role i{font-style:normal;color:var(--pink)}
+.brief{display:flex;flex-direction:column;gap:16px;min-width:0}
+.brief p{color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* CHAPTERS */
+.chapter{position:relative;padding-block:clamp(64px,10vw,120px);display:flex;flex-direction:column;gap:clamp(28px,5vw,52px)}
+.chapter::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--grad);opacity:.6;transform:skewY(-.6deg)}
+.ch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(16px,3vw,36px);align-items:end}
+.num{font-family:var(--display);font-weight:900;font-style:italic;font-stretch:50%;font-size:clamp(5rem,20vw,15rem);line-height:.74;
+  color:transparent;-webkit-text-stroke:2px var(--c,var(--cyan));opacity:.9}
+.ch .t{display:flex;flex-direction:column;gap:10px;padding-bottom:6px;min-width:0}
+.kick{font-family:var(--mono);font-size:.6875rem;letter-spacing:.2em;text-transform:uppercase;color:var(--c,var(--cyan))}
+h2{margin:0;font-family:var(--display);font-weight:900;font-style:italic;font-stretch:62%;text-transform:uppercase;font-size:clamp(2.4rem,7vw,5rem);line-height:.9;text-wrap:balance}
+h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-transform:uppercase;letter-spacing:.02em;font-size:1.5rem;line-height:1.1}
+.narr{color:var(--dim);max-width:56ch;font-size:1.125rem}
+
+/* gentle entrance, no hidden-until-script states */
+@media (prefers-reduced-motion:no-preference){
+  .top-in>*,.chapter>*{animation:rise .9s var(--ease) both}
+  .top-in>*:nth-child(2){animation-delay:.12s}
+  @keyframes rise{from{opacity:0;transform:translate3d(0,24px,0)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* PROCESS */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;counter-reset:s}
+.steps li{counter-increment:s}
+.steps .in{display:flex;flex-direction:column;gap:10px}
+.steps .in::before{content:"0" counter(s);font-family:var(--display);font-weight:900;font-style:italic;font-stretch:50%;font-size:3.2rem;line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--k,var(--pink))}
+.steps p{color:var(--soft);font-size:.9375rem}
+
+/* top nav + footer */
+.hud .nav{display:flex;gap:18px;white-space:nowrap}
+.hud .nav a{text-decoration:none;color:var(--dim);transition:color .3s}
+.hud .nav a:hover{color:var(--cyan)}
+.hud .nav a.hire{color:var(--yellow);font-weight:700}
+.hud .nav a.hire:hover{color:var(--text)}
+.hud .nav a.on{color:var(--text)}
+.end{display:flex;flex-direction:column;gap:22px;padding-block:36px 44px;border-top:1px solid var(--line);color:var(--dim)}
+.end .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:22px 32px}
+.end .col{display:flex;flex-direction:column;gap:8px}
+.end .col b{color:var(--text);font-weight:700}
+.end .col a{text-decoration:none;color:var(--dim);transition:color .3s;overflow-wrap:anywhere}
+.end .col a:hover{color:var(--cyan)}
+.end .col a.hire{color:var(--yellow)}
+.end .sig{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:18px;border-top:1px solid var(--line)}
+@media (max-width:820px){.hud .nav{gap:12px}.hud .nav .hide-s{display:none}}
+
+@media (max-width:820px){.top-in{grid-template-columns:minmax(0,1fr)}.hud .clock{display:none}}
+
+/* CASE STUDY */
+.tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font-family:var(--mono);font-size:.75rem;padding:4px 10px;background:var(--panel-2);border-left:2px solid var(--k,var(--cyan))}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;font-family:var(--mono);font-size:.75rem;letter-spacing:.08em}
+.facts dt{color:var(--dim);text-transform:uppercase;letter-spacing:.16em}
+.facts dd{margin:0;color:var(--text)}
+.prose{display:flex;flex-direction:column;gap:18px;max-width:68ch;color:var(--soft);font-size:1.125rem}
+.prose strong{color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.card{--k:var(--cyan)}
+.card .cut{--edge:linear-gradient(140deg,var(--k),var(--line) 55%);height:100%}
+.card .in{display:flex;flex-direction:column;gap:12px}
+.card .id{font-family:var(--mono);font-size:.625rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;gap:10px}
+.card .id b{color:var(--k);font-weight:700}
+.card h3{color:var(--k)}
+.card p{color:var(--soft);font-size:.9375rem}
+.board{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
+.board span{padding:3px 9px;background:var(--panel-2);color:var(--text)}
+.board .ok{color:#05060D;background:#3DFFB0}.board .re{color:#05060D;background:var(--pink)}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px;counter-reset:f}
+.flow li{counter-increment:f}
+.flow .in{display:flex;flex-direction:column;gap:8px}
+.flow .in::before{content:"0" counter(f);font-family:var(--display);font-weight:900;font-style:italic;font-stretch:50%;font-size:2.6rem;line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--k,var(--violet))}
+.flow p{color:var(--soft);font-size:.9375rem}
+.pull{font-family:var(--display);font-weight:800;font-style:italic;font-stretch:70%;text-transform:uppercase;font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1;max-width:28ch;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.next{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.next li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding-block:14px;border-bottom:1px solid var(--line);color:var(--soft)}
+.next li::before{content:">";font-family:var(--mono);font-weight:700;color:var(--yellow)}
+.back{display:flex;flex-wrap:wrap;gap:12px}
+
+/* tables -> cards on small screens */
+.tbl{width:100%;border-collapse:collapse;font-size:.9375rem}
+.tbl th{font-family:var(--mono);font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:400;text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
+.tbl td{padding:14px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+.tbl td:first-child{color:var(--text);font-weight:600}
+.tbl .num-c{font-family:var(--mono);font-size:.8125rem;color:var(--k,var(--cyan));white-space:nowrap}
+.tbl tr.hi td{background:rgba(0,240,255,.06)}
+.tbl tr.hi td:first-child{color:var(--cyan)}
+.tbl-wrap .in{padding:clamp(10px,2vw,18px)}
+.est{font-family:var(--mono);font-size:.75rem;letter-spacing:.04em;color:var(--dim);font-style:italic}
+@media (max-width:820px){
+  .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+  .tbl td{border:0;padding:4px 4px;display:grid;grid-template-columns:42% minmax(0,1fr);gap:10px}
+  .tbl td::before{content:attr(data-l);font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding-top:3px}
+  .tbl td:first-child{display:block;font-size:1rem;padding-bottom:6px}.tbl td:first-child::before{display:none}
+  .tbl .num-c{white-space:normal}
+}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
+.stat .in{display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--display);font-weight:900;font-style:italic;font-stretch:60%;font-size:2.4rem;line-height:1;color:var(--k,var(--cyan))}
+.stat span{color:var(--soft);font-size:.9375rem}
+.spec{font-family:var(--mono);font-size:.75rem;letter-spacing:.04em;color:var(--dim)}
+.pill{font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;padding:3px 9px;color:#05060D;background:var(--k,var(--cyan));align-self:flex-start;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.machine .in{gap:14px}
+.machine .prose{font-size:1rem;max-width:none}
+.roadmap{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.roadmap li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;padding-block:16px;border-bottom:1px solid var(--line);color:var(--soft);align-items:start}
+.roadmap li .pill{margin-top:3px}
+@media (max-width:620px){.roadmap li{grid-template-columns:minmax(0,1fr);gap:8px}}
+.term{color:var(--text);font-weight:600}
+.flow.six{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.related .in{display:flex;flex-direction:column;gap:12px}
+</style>
+</head>
+<body>
+<div class="atmo" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+
+<div class="hud">
+  <div class="hud-row">
+    <a href="index.html" style="white-space:nowrap"><b>KL</b><span class="clock"> // Back to file</span></a>
+    <span id="chapter">00 // Case file</span>
+    <nav class="nav" aria-label="Site"><a href="index.html">Home</a><a class="on" href="index.html#projects">Work</a><a href="index.html#channel">Contact</a></nav>
+    <span class="right"><span class="clock">Ottawa <b id="clock">--:--:--</b></span><span>Sync <b id="pct">000</b>%</span></span>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+</div>
+
+<header class="top" data-ch="00 // Case file">
+  <div class="top-in">
+    <div>
+      <div class="boot" aria-hidden="true"><span>&gt; Case file: Project 004</span><span>&gt; Status: in progress</span></div>
+      <h1>Home AI Cluster</h1>
+      <div class="role">Scaling private AI from one laptop to a three-machine system <i>//</i> Case study</div>
+    </div>
+    <div class="brief">
+      <dl class="facts"><dt>Role</dt><dd>Planner and builder, end to end</dd><dt>Hardware</dt><dd>Three machines I already owned</dd><dt>Network</dt><dd>2.5 Gb Ethernet</dd><dt>Status</dt><dd>In progress</dd></dl>
+      <ul class="tags"><li>Local AI</li><li>Infrastructure</li><li>AI video</li><li>Networking</li><li>Privacy</li></ul>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="chapter" id="overview" data-ch="01 // Overview" style="--c:var(--cyan)">
+  <div class="ch"><span class="num" aria-hidden="true">01</span><div class="t"><span class="kick">Chapter 01 // Overview</span><h2>From one laptop to three machines</h2></div></div>
+  <div class="prose">
+    <p>Home AI Cluster is the next stage of my <a href="second-brain.html" style="color:var(--cyan)">Second Brain</a> project. It takes a private AI agent system that started on one laptop and spreads it across three computers I already owned, each with a clear job, connected over 2.5 Gb Ethernet.</p>
+    <p>One machine runs the main AI model, one handles GPU work such as AI video generation, and a retired desktop works through long jobs overnight. <strong>It is a working, small-scale version of the infrastructure a business could run in-house.</strong></p>
+  </div>
+</section>
+
+<section class="chapter" id="problem" data-ch="02 // The problem" style="--c:var(--pink)">
+  <div class="ch"><span class="num" aria-hidden="true">02</span><div class="t"><span class="kick">Chapter 02 // The problem</span><h2>One machine hits a ceiling</h2></div></div>
+  <div class="prose">
+    <p>A single machine is a great starting point for private AI, but it hits limits. One large model fills the memory, long jobs block everyday work, and every new agent competes for the same resources.</p>
+    <p>The usual answer is to move everything to the cloud and pay as you grow, which gives up the privacy that made local AI worth doing. I wanted a path that grows in capacity, keeps data in-house, and puts idle hardware back to work.</p>
+  </div>
+</section>
+
+<section class="chapter" id="principles" data-ch="03 // Design principles" style="--c:var(--amber)">
+  <div class="ch"><span class="num" aria-hidden="true">03</span><div class="t"><span class="kick">Chapter 03 // Design principles</span><h2>Six rules for scaling</h2></div></div>
+  <div class="grid">
+    <article class="card" style="--k:var(--cyan)"><div class="cut"><div class="in">
+      <div class="id"><span>Principle 01</span><b>Roles</b></div>
+      <h3>Each machine has one role</h3>
+      <p>Work is split by what each computer does best.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--pink)"><div class="cut"><div class="in">
+      <div class="id"><span>Principle 02</span><b>Cost</b></div>
+      <h3>Reuse before you buy</h3>
+      <p>Older hardware becomes a background worker. New spending goes only where a workload proves it is needed.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--amber)"><div class="cut"><div class="in">
+      <div class="id"><span>Principle 03</span><b>Stages</b></div>
+      <h3>Grow in stages</h3>
+      <p>Each step adds capacity without rebuilding what came before.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--violet)"><div class="cut"><div class="in">
+      <div class="id"><span>Principle 04</span><b>Privacy</b></div>
+      <h3>Privacy at every scale</h3>
+      <p>More power never means sending more data out. The cloud stays an approved exception.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--yellow)"><div class="cut"><div class="in">
+      <div class="id"><span>Principle 05</span><b>Fit</b></div>
+      <h3>The right model for the job</h3>
+      <p>Fast interactive models where people work, GPU models for media, and patient overnight processing for long jobs.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--cyan)"><div class="cut"><div class="in">
+      <div class="id"><span>Principle 06</span><b>Upkeep</b></div>
+      <h3>Recoverable and maintainable</h3>
+      <p>Standard configurations mean a machine can be swapped or upgraded without losing the system.</p>
+    </div></div></article>
+  </div>
+</section>
+
+<section class="chapter" id="machines" data-ch="04 // The three machines" style="--c:var(--violet)">
+  <div class="ch"><span class="num" aria-hidden="true">04</span><div class="t"><span class="kick">Chapter 04 // The three machines</span><h2>One job per machine</h2></div></div>
+  <p class="narr">Three computers I already owned, connected over 2.5 Gb Ethernet, each with a clear job.</p>
+  <div class="grid">
+    <article class="card machine" style="--k:var(--cyan)"><div class="cut"><div class="in">
+      <div class="id"><span>Machine 01</span><b>Main AI workstation</b></div>
+      <span class="pill">Running</span>
+      <h3>MacBook Pro</h3>
+      <p class="spec">M5 Pro // 48 GB unified memory // 20-core GPU</p>
+      <div class="prose"><p>The primary model host and the place I work. It runs a 35-billion-parameter <span class="term">mixture-of-experts</span> model (Qwen), a design where only a small slice of the model works on each word, with 64k or 128k tokens of context. That is enough to hold a long contract, a section of a codebase or a full report in memory at once.</p>
+      <p>Apple Silicon shares one large memory pool between the CPU and GPU, so a laptop can run models that would otherwise need a dedicated GPU server.</p></div>
+    </div></div></article>
+    <article class="card machine" style="--k:var(--amber)"><div class="cut"><div class="in">
+      <div class="id"><span>Machine 03</span><b>Background and overnight server</b></div>
+      <span class="pill">Being set up</span>
+      <h3>Repurposed desktop</h3>
+      <p class="spec">Intel i7-9700K // 64 GB DDR4 // no GPU yet</p>
+      <div class="prose"><p>A retired PC turned into an always-on worker. It runs long, unattended jobs such as overnight report writing, document summarization, knowledge-base indexing and scheduled agent tasks, and leaves the results ready by morning.</p>
+      <p>Its 64 GB of memory lets it run capable models on the processor alone: slower than a GPU, but free to run and fine for work nobody is waiting on. It is also the expansion slot, with motherboard room to add GPUs as workloads grow.</p></div>
+    </div></div></article>
+  </div>
+  <div class="cut" style="--edge:linear-gradient(140deg,var(--pink),var(--line) 55%);--k:var(--pink)"><div class="in" style="display:flex;flex-direction:column;gap:14px">
+    <div class="card" style="--k:var(--pink)"><div class="id"><span>Machine 02</span><b>GPU media node</b></div></div>
+    <span class="pill" style="--k:var(--pink)">Workflow in progress</span>
+    <h3 style="color:var(--pink)">Desktop with RTX 2080 Ti</h3>
+    <p class="spec">Ryzen 7 7600X3D // 32 GB DDR5-6000 // NVIDIA RTX 2080 Ti 11 GB</p>
+    <div class="prose" style="max-width:72ch;font-size:1rem"><p>This machine handles GPU-heavy creative work. I am using it for <strong>AI video generation</strong> with Wan 2.2, a 14-billion-parameter open video model, running in ComfyUI, a node-based visual editor where each step of the pipeline (prompt, model, sampler, upscaler, video encoder) is a connected block.</p>
+    <p>Current single clips are a few seconds long. The goal is an <strong>automated long-form video pipeline</strong>, which is planned and not built yet:</p></div>
+  </div></div>
+  <ol class="flow six">
+    <li style="--k:var(--cyan)"><div class="cut" style="--edge:linear-gradient(140deg,var(--cyan),var(--line) 55%)"><div class="in"><h3>Request</h3><p>I send an agent a request from my phone through the Hermes mobile app: &ldquo;make a 3-minute video about&hellip;&rdquo;</p></div></div></li>
+    <li style="--k:var(--violet)"><div class="cut" style="--edge:linear-gradient(140deg,var(--violet),var(--line) 55%)"><div class="in"><h3>Plan</h3><p>A planning agent breaks the idea into a shot list of short scenes.</p></div></div></li>
+    <li style="--k:var(--pink)"><div class="cut" style="--edge:linear-gradient(140deg,var(--pink),var(--line) 55%)"><div class="in"><h3>Generate</h3><p>The agent queues one clip at a time on the GPU through ComfyUI&rsquo;s API.</p></div></div></li>
+    <li style="--k:var(--amber)"><div class="cut" style="--edge:linear-gradient(140deg,var(--amber),var(--line) 55%)"><div class="in"><h3>Review</h3><p>A vision-capable model checks each clip: does it match the shot, is it consistent with the last clip, are there visual glitches?</p></div></div></li>
+    <li style="--k:var(--yellow)"><div class="cut" style="--edge:linear-gradient(140deg,var(--yellow),var(--line) 55%)"><div class="in"><h3>Continue or retry</h3><p>If it passes, the clip&rsquo;s final frame becomes the starting image for the next scene, which keeps characters and settings continuous. If it fails, the agent adjusts the prompt and tries again.</p></div></div></li>
+    <li style="--k:var(--cyan)"><div class="cut" style="--edge:linear-gradient(140deg,var(--cyan),var(--line) 55%)"><div class="in"><h3>Stitch</h3><p>Approved clips are stitched, with transitions, into one video of 1 to 5+ minutes.</p></div></div></li>
+  </ol>
+  <p class="narr">This review-and-retry loop is an experiment in <span class="term">self-correcting AI work</span>: can a system of agents improve its own output, step by step, until the result is good enough? The same pattern applies to marketing videos, product demos, training content and social media clips.</p>
+</section>
+
+<section class="chapter" id="numbers" data-ch="05 // What the numbers look like" style="--c:var(--cyan)">
+  <div class="ch"><span class="num" aria-hidden="true">05</span><div class="t"><span class="kick">Chapter 05 // What the numbers look like</span><h2>Approximate speeds</h2></div></div>
+  <div class="prose">
+    <p><strong>AI speed, explained.</strong> AI models read and write in <span class="term">tokens</span>, roughly &frac34; of a word each. <span class="term">Prefill</span> is how fast the model reads what you give it, such as a document or an email thread. <span class="term">Generation</span> is how fast it writes the answer. Ordinary reading speed is about 4&ndash;5 words per second, so anything above ~7 tokens per second keeps up with a human reader.</p>
+  </div>
+  <div class="stats">
+    <div class="stat" style="--k:var(--cyan)"><div class="cut" style="--edge:linear-gradient(140deg,var(--cyan),var(--line) 55%)"><div class="in"><b>~40&ndash;70</b><span>tokens/s written on the laptop: real-time chat</span></div></div></div>
+    <div class="stat" style="--k:var(--amber)"><div class="cut" style="--edge:linear-gradient(140deg,var(--amber),var(--line) 55%)"><div class="in"><b>~250k+</b><span>words written overnight by the CPU-only server</span></div></div></div>
+    <div class="stat" style="--k:var(--pink)"><div class="cut" style="--edge:linear-gradient(140deg,var(--pink),var(--line) 55%)"><div class="in"><b>~10&ndash;30 min</b><span>per 5-second video clip on the 2080 Ti</span></div></div></div>
+  </div>
+  <div class="cut tbl-wrap" style="--edge:linear-gradient(140deg,var(--cyan),var(--line) 55%);--k:var(--cyan)"><div class="in">
+    <table class="tbl"><thead><tr><th scope="col">Machine and model</th><th scope="col">Reads (prefill)</th><th scope="col">Writes (generation)</th><th scope="col">What that means</th></tr></thead><tbody>
+      <tr><td data-l="Machine and model">MacBook Pro M5 Pro: Qwen 35B MoE</td><td data-l="Reads (prefill)" class="num-c">~400&ndash;1,000+ tokens/s</td><td data-l="Writes (generation)" class="num-c">~40&ndash;70 tokens/s</td><td data-l="What that means">Real-time chat; a 20-page document read in well under a minute</td></tr>
+      <tr><td data-l="Machine and model">Overnight server (CPU only): same 35B MoE model</td><td data-l="Reads (prefill)" class="num-c">~30&ndash;80 tokens/s</td><td data-l="Writes (generation)" class="num-c">~8&ndash;14 tokens/s</td><td data-l="What that means">A 30-page document read in ~5&ndash;15 min; ~250,000+ words written in an 8-hour night</td></tr>
+      <tr><td data-l="Machine and model">Overnight server (CPU only): 7&ndash;8B model</td><td data-l="Reads (prefill)" class="num-c">~50&ndash;100 tokens/s</td><td data-l="Writes (generation)" class="num-c">~8&ndash;12 tokens/s</td><td data-l="What that means">Fast enough for summaries, tagging, sorting and drafts</td></tr>
+      <tr><td data-l="Machine and model">RTX 2080 Ti: Wan 2.2 14B video (optimized)</td><td data-l="Reads (prefill)" class="num-c">n/a</td><td data-l="Writes (generation)" class="num-c">~10&ndash;30 min per 5-second clip at ~480p</td><td data-l="What that means">A 1-minute video (~12+ clips) is an overnight job</td></tr>
+    </tbody></table>
+  </div></div>
+  <p class="est">All figures are estimates for typical settings and will vary by model version, compression and prompt length.</p>
+  <p class="narr">Why the CPU server is still useful: the 35B model is a mixture of experts, so only about 3 billion of its parameters work on each word. That makes it far faster on ordinary hardware than its size suggests.</p>
+</section>
+
+<section class="chapter" id="network" data-ch="06 // Networking and storage" style="--c:var(--violet)">
+  <div class="ch"><span class="num" aria-hidden="true">06</span><div class="t"><span class="kick">Chapter 06 // Networking and storage</span><h2>Why the pipes matter</h2></div></div>
+  <div class="prose"><p>AI systems move big files. A single model can be 15&ndash;30 GB, and video projects grow quickly. The speed of the network and the disks decides how fast models load, how quickly machines share work, and whether the system feels instant or sluggish.</p></div>
+  <h3>Network speeds (real-world)</h3>
+  <div class="cut tbl-wrap" style="--edge:linear-gradient(140deg,var(--violet),var(--line) 55%);--k:var(--violet)"><div class="in">
+    <table class="tbl"><thead><tr><th scope="col">Connection</th><th scope="col">Real transfer speed</th><th scope="col">Time to move a 20 GB AI model</th></tr></thead><tbody>
+      <tr><td data-l="Connection">Wi-Fi (good)</td><td data-l="Real transfer speed" class="num-c">~40&ndash;100 MB/s</td><td data-l="Time to move a 20 GB AI model" class="num-c">~3.5&ndash;8 min</td></tr>
+      <tr><td data-l="Connection">1 Gb Ethernet (most offices)</td><td data-l="Real transfer speed" class="num-c">~110&ndash;118 MB/s</td><td data-l="Time to move a 20 GB AI model" class="num-c">~3 min</td></tr>
+      <tr class="hi"><td data-l="Connection">2.5 Gb Ethernet (this cluster)</td><td data-l="Real transfer speed" class="num-c">~280&ndash;295 MB/s</td><td data-l="Time to move a 20 GB AI model" class="num-c">~70 s</td></tr>
+      <tr><td data-l="Connection">10 Gb Ethernet</td><td data-l="Real transfer speed" class="num-c">~1.1&ndash;1.2 GB/s</td><td data-l="Time to move a 20 GB AI model" class="num-c">~17&ndash;20 s</td></tr>
+      <tr><td data-l="Connection">25 Gb Ethernet (server rooms)</td><td data-l="Real transfer speed" class="num-c">~2.8&ndash;3 GB/s</td><td data-l="Time to move a 20 GB AI model" class="num-c">~7 s</td></tr>
+    </tbody></table>
+  </div></div>
+  <h3>Storage speeds (sequential)</h3>
+  <div class="cut tbl-wrap" style="--edge:linear-gradient(140deg,var(--amber),var(--line) 55%);--k:var(--amber)"><div class="in">
+    <table class="tbl"><thead><tr><th scope="col">Storage</th><th scope="col">Typical speed</th><th scope="col">Time to load a 20 GB model</th></tr></thead><tbody>
+      <tr><td data-l="Storage">Hard drive (7,200 RPM)</td><td data-l="Typical speed" class="num-c">~150&ndash;250 MB/s</td><td data-l="Time to load a 20 GB model" class="num-c">~1.5&ndash;2 min</td></tr>
+      <tr><td data-l="Storage">SATA SSD</td><td data-l="Typical speed" class="num-c">~500&ndash;550 MB/s</td><td data-l="Time to load a 20 GB model" class="num-c">~40 s</td></tr>
+      <tr><td data-l="Storage">NVMe SSD (PCIe 3.0)</td><td data-l="Typical speed" class="num-c">~3,000&ndash;3,500 MB/s</td><td data-l="Time to load a 20 GB model" class="num-c">~6 s</td></tr>
+      <tr><td data-l="Storage">NVMe SSD (PCIe 4.0)</td><td data-l="Typical speed" class="num-c">~5,000&ndash;7,000 MB/s</td><td data-l="Time to load a 20 GB model" class="num-c">~3&ndash;4 s</td></tr>
+      <tr><td data-l="Storage">NVMe SSD (PCIe 5.0)</td><td data-l="Typical speed" class="num-c">~10,000&ndash;14,000 MB/s</td><td data-l="Time to load a 20 GB model" class="num-c">~2 s</td></tr>
+    </tbody></table>
+  </div></div>
+  <p class="est">Approximate real-world figures; actual speeds depend on the hardware and file sizes.</p>
+  <div class="prose"><p>The takeaway: hard drives are still the cheapest way to store large archives such as finished videos and backups, but models and active work belong on <span class="term">NVMe</span>, the fast solid-state storage that plugs straight into the motherboard. And a network is only as fast as its slowest part. A 10 Gb network feeding from a hard drive still moves at hard-drive speed.</p></div>
+</section>
+
+<section class="chapter" id="scale" data-ch="07 // How this scales in a business" style="--c:var(--pink)">
+  <div class="ch"><span class="num" aria-hidden="true">07</span><div class="t"><span class="kick">Chapter 07 // How this scales in a business</span><h2>Same blocks, bigger building</h2></div></div>
+  <p class="narr">The cluster uses the same building blocks a business network does, just smaller.</p>
+  <div class="grid">
+    <article class="card" style="--k:var(--cyan)"><div class="cut"><div class="in">
+      <div class="id"><span>Block 01</span><b>Serving</b></div>
+      <h3>One AI service, many users</h3>
+      <p>Each model is served through a standard OpenAI-compatible interface. In an office, a single GPU server can serve AI to every employee&rsquo;s computer, with no per-seat cloud subscription and no data leaving the building.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--violet)"><div class="cut"><div class="in">
+      <div class="id"><span>Block 02</span><b>Routing</b></div>
+      <h3>A smart router in front</h3>
+      <p>A routing layer sends each request to the right machine: quick questions to a small fast model, heavy analysis to the big GPU server, and anything that can wait to the overnight queue. Adding a machine adds capacity without changing how anyone works.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--pink)"><div class="cut"><div class="in">
+      <div class="id"><span>Block 03</span><b>Network</b></div>
+      <h3>The network backbone</h3>
+      <p>Most offices already have 1 Gb Ethernet, which is fine for everyday AI chat. Upgrading the links between servers and storage to 10 Gb, often with just a new switch and network cards, makes model loading and shared files feel local. Desktops can stay on 1&ndash;2.5 Gb.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--amber)"><div class="cut"><div class="in">
+      <div class="id"><span>Block 04</span><b>Storage</b></div>
+      <h3>Shared fast storage</h3>
+      <p>A network storage box (NAS) with NVMe caching holds models and shared documents once instead of copying them to every machine, with hard drives behind it for cheap bulk archives and backups.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--yellow)"><div class="cut"><div class="in">
+      <div class="id"><span>Block 05</span><b>Control</b></div>
+      <h3>Separation and control</h3>
+      <p>AI servers can sit on their own network segment (a VLAN, a walled-off slice of the network), apart from guest Wi-Fi and general traffic, with logins, usage logs and approval steps for sensitive actions.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--cyan)"><div class="cut"><div class="in">
+      <div class="id"><span>Block 06</span><b>Growth</b></div>
+      <h3>Grow with demand</h3>
+      <p>Start with existing PCs, add a GPU when a workload proves it, and add a dedicated server when a team relies on it. Every step is a small, justified investment.</p>
+    </div></div></article>
+  </div>
+</section>
+
+<section class="chapter" id="roadmap" data-ch="08 // Roadmap" style="--c:var(--yellow)">
+  <div class="ch"><span class="num" aria-hidden="true">08</span><div class="t"><span class="kick">Chapter 08 // Roadmap</span><h2>Built in stages</h2></div></div>
+  <ol class="roadmap">
+    <li><span class="pill" style="--k:#3DFFB0">Done</span><span>Single-machine agent system with local models, specialist agents and guardrails. See <a href="second-brain.html" style="color:var(--cyan)">Second Brain</a>.</span></li>
+    <li><span class="pill" style="--k:var(--yellow)">In progress</span><span>Wiring all three machines on 2.5 Gb Ethernet, standardizing how agents use models across the cluster, and building the Wan 2.2 video workflow in ComfyUI.</span></li>
+    <li><span class="pill" style="--k:var(--violet)">Next</span><span>Phone-triggered video agents with the automated review-and-retry loop, and moving scheduled and overnight agents to the server.</span></li>
+    <li><span class="pill" style="--k:var(--dim)">Later</span><span>Adding GPUs to the server, running larger models there, and producing multi-minute videos end to end.</span></li>
+  </ol>
+</section>
+
+<section class="chapter" id="why" data-ch="09 // Why it matters" style="--c:var(--pink)">
+  <div class="ch"><span class="num" aria-hidden="true">09</span><div class="t"><span class="kick">Chapter 09 // Why it matters</span><h2>A staged blueprint</h2></div></div>
+  <p class="pull">More out of AI, without giving up control.</p>
+  <div class="prose">
+    <p>Every growing organization faces the same challenge: how do you get more out of AI without giving up control of your data or signing up for open-ended cloud bills? My answer is staged.</p>
+    <p>Start with the hardware and network you already have, give each machine a clear role, measure what each workload actually needs, and invest only where it pays off. The same blueprint fits a small office with a few idle PCs, a creative studio producing video in-house, a professional practice that cannot send client files to the cloud, or a home that wants capable, private AI it owns outright.</p>
+  </div>
+  <div class="back"><a class="btn ghost" href="second-brain.html">Previous stage: Second Brain</a><a class="btn ghost" href="index.html#projects">Back to all projects</a></div>
+</section>
+
+<footer class="end mono">
+  <div class="cols">
+    <div class="col"><b>Operator file</b><a href="index.html#loadout">Loadout</a><a href="index.html#log">Mission log</a><a href="index.html#results">Results</a><a href="index.html#projects">Projects</a><a href="index.html#codec">Recommendations</a></div>
+    <div class="col"><b>Contact</b><a href="mailto:kyle.leblanc88@gmail.com">kyle.leblanc88@gmail.com</a><a href="https://www.leblancsoftwaresolutions.com" target="_blank" rel="noopener">LeBlancSoftwareSolutions.com</a><span>Ottawa, Canada // Remote friendly</span></div>
+  </div>
+  <div class="sig"><span>End of transmission</span><span>Kyle J. LeBlanc // Ottawa // 2026</span></div>
+</footer>
+</main>
+
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  var prog=$('prog'), pct=$('pct'), chapter=$('chapter'), raf=0;
+  var secs=[].slice.call(document.querySelectorAll('[data-ch]')), cur=-1;
+  function onScroll(){
+    raf=0;
+    var max=document.documentElement.scrollHeight-innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+    prog.style.transform='scaleX('+p+')';
+    pct.textContent=('00'+Math.round(p*100)).slice(-3);
+    var mid=scrollY+innerHeight*0.45, n=0;
+    secs.forEach(function(s,i){if(s.getBoundingClientRect().top+scrollY<=mid)n=i;});
+    if(n!==cur){cur=n;chapter.textContent=secs[n].dataset.ch;}
+  }
+  function kick(){if(!raf)raf=requestAnimationFrame(onScroll);}
+  addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick,{passive:true});onScroll();
+  var clock=$('clock'), fmt=null;
+  try{fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});}catch(e){}
+  function tock(){if(fmt&&!document.hidden)clock.textContent=fmt.format(new Date());}
+  tock();setInterval(tock,1000);
+})();
+</script>
+</body>
+</html>
