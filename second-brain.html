@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Second Brain: a private, local-first AI agent system designed and built by Kyle LeBlanc. Specialist agents, a private knowledge base, sensitive data kept on the machine and human approval built in.">
+<meta name="theme-color" content="#04050C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Second Brain | Kyle LeBlanc case study</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,50..125,100..900;1,50..125,100..900&family=Chakra+Petch:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+:root{
+  color-scheme:dark;
+  --void:#04050C; --panel:#0A0D1A; --panel-2:#10142A; --line:#232A4D;
+  --text:#EEF2FF; --soft:#C9D1F5; --dim:#8D97C4;
+  --cyan:#00F0FF; --violet:#8A5CFF; --pink:#FF2A6D; --amber:#FFB800; --yellow:#FCEE0A;
+  --grad:linear-gradient(100deg,#00F0FF 0%,#8A5CFF 38%,#FF2A6D 70%,#FFB800 100%);
+  --display:"Saira","Arial Narrow",Impact,sans-serif;
+  --body:"Chakra Petch","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --cut:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:72px}
+body{background:var(--void);color:var(--text);font-family:var(--body);font-size:1.0625rem;line-height:1.6;overflow-x:clip}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+::selection{background:var(--pink);color:#fff}
+
+/* atmosphere */
+.atmo{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(60vw 50vh at 85% 10%,rgba(138,92,255,.20),transparent 70%),
+    radial-gradient(50vw 50vh at 5% 70%,rgba(255,42,109,.13),transparent 70%),
+    radial-gradient(45vw 40vh at 70% 95%,rgba(0,240,255,.10),transparent 70%)}
+.atmo::after{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:linear-gradient(rgba(35,42,77,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(35,42,77,.55) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 80%)}
+.scan{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.07;background:repeating-linear-gradient(0deg,#000 0 1px,transparent 1px 3px)}
+
+/* HUD */
+.hud{position:fixed;left:0;right:0;top:0;z-index:40;padding:env(safe-area-inset-top,0px) clamp(16px,4vw,48px) 0;
+  background:linear-gradient(rgba(4,5,12,.92),rgba(4,5,12,.72));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hud-row{display:flex;align-items:center;justify-content:space-between;gap:16px;height:46px;
+  font-family:var(--mono);font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.hud b{color:var(--text);font-weight:700}
+.hud a{text-decoration:none;color:var(--dim);transition:color .3s}
+.hud a:hover{color:var(--cyan)}
+#chapter{display:none;color:var(--cyan);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (min-width:1280px){#chapter{display:block}}
+.hud .right{display:flex;gap:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{height:2px;background:var(--line);margin-inline:calc(clamp(16px,4vw,48px)*-1)}
+.bar i{display:block;height:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(0);will-change:transform}
+
+.wrap{position:relative;z-index:1;max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,48px)}
+.mono{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+
+/* cut-corner panel */
+.cut{padding:1px;background:var(--edge,var(--line));
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.cut>.in{position:relative;height:100%;background:var(--panel);padding:clamp(18px,3vw,30px);overflow:hidden;
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-stretch:112%;font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.8125rem;
+  text-decoration:none;padding:13px 22px;border:0;cursor:pointer;color:#05060D;background:var(--grad);background-size:220% 100%;background-position:0 0;
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:background-position .6s var(--ease),transform .5s var(--spring)}
+.btn:hover{background-position:100% 0}
+.btn:active{transform:scale(.96);transition-duration:.12s}
+.btn.ghost{background:var(--panel-2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{color:var(--cyan)}
+.btn[disabled]{opacity:.55;cursor:progress}
+
+/* HEADER */
+.top{position:relative;z-index:1;padding:clamp(110px,18vw,170px) clamp(16px,4vw,48px) clamp(40px,6vw,72px)}
+.top-in{max-width:1200px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px 40px;align-items:end}
+.boot{font-family:var(--mono);font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);display:flex;flex-direction:column;gap:2px;margin-bottom:14px}
+.boot span:last-child{color:var(--yellow)}
+h1{margin:0;font-family:var(--display);font-weight:900;font-style:italic;font-stretch:50%;text-transform:uppercase;
+  font-size:clamp(4rem,15vw,11rem);line-height:.82;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em}
+.role{font-family:var(--display);font-stretch:118%;font-weight:700;text-transform:uppercase;letter-spacing:.2em;font-size:clamp(.8rem,1.6vw,1.05rem);margin-top:18px;color:var(--soft)}
+.role i{font-style:normal;color:var(--pink)}
+.brief{display:flex;flex-direction:column;gap:16px;min-width:0}
+.brief p{color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* CHAPTERS */
+.chapter{position:relative;padding-block:clamp(64px,10vw,120px);display:flex;flex-direction:column;gap:clamp(28px,5vw,52px)}
+.chapter::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--grad);opacity:.6;transform:skewY(-.6deg)}
+.ch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(16px,3vw,36px);align-items:end}
+.num{font-family:var(--display);font-weight:900;font-style:italic;font-stretch:50%;font-size:clamp(5rem,20vw,15rem);line-height:.74;
+  color:transparent;-webkit-text-stroke:2px var(--c,var(--cyan));opacity:.9}
+.ch .t{display:flex;flex-direction:column;gap:10px;padding-bottom:6px;min-width:0}
+.kick{font-family:var(--mono);font-size:.6875rem;letter-spacing:.2em;text-transform:uppercase;color:var(--c,var(--cyan))}
+h2{margin:0;font-family:var(--display);font-weight:900;font-style:italic;font-stretch:62%;text-transform:uppercase;font-size:clamp(2.4rem,7vw,5rem);line-height:.9;text-wrap:balance}
+h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-transform:uppercase;letter-spacing:.02em;font-size:1.5rem;line-height:1.1}
+.narr{color:var(--dim);max-width:56ch;font-size:1.125rem}
+
+/* gentle entrance, no hidden-until-script states */
+@media (prefers-reduced-motion:no-preference){
+  .top-in>*,.chapter>*{animation:rise .9s var(--ease) both}
+  .top-in>*:nth-child(2){animation-delay:.12s}
+  @keyframes rise{from{opacity:0;transform:translate3d(0,24px,0)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* PROCESS */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;counter-reset:s}
+.steps li{counter-increment:s}
+.steps .in{display:flex;flex-direction:column;gap:10px}
+.steps .in::before{content:"0" counter(s);font-family:var(--display);font-weight:900;font-style:italic;font-stretch:50%;font-size:3.2rem;line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--k,var(--pink))}
+.steps p{color:var(--soft);font-size:.9375rem}
+
+/* top nav + footer */
+.hud .nav{display:flex;gap:18px;white-space:nowrap}
+.hud .nav a{text-decoration:none;color:var(--dim);transition:color .3s}
+.hud .nav a:hover{color:var(--cyan)}
+.hud .nav a.hire{color:var(--yellow);font-weight:700}
+.hud .nav a.hire:hover{color:var(--text)}
+.hud .nav a.on{color:var(--text)}
+.end{display:flex;flex-direction:column;gap:22px;padding-block:36px 44px;border-top:1px solid var(--line);color:var(--dim)}
+.end .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:22px 32px}
+.end .col{display:flex;flex-direction:column;gap:8px}
+.end .col b{color:var(--text);font-weight:700}
+.end .col a{text-decoration:none;color:var(--dim);transition:color .3s;overflow-wrap:anywhere}
+.end .col a:hover{color:var(--cyan)}
+.end .col a.hire{color:var(--yellow)}
+.end .sig{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:18px;border-top:1px solid var(--line)}
+@media (max-width:820px){.hud .nav{gap:12px}.hud .nav .hide-s{display:none}}
+
+@media (max-width:820px){.top-in{grid-template-columns:minmax(0,1fr)}.hud .clock{display:none}}
+
+/* CASE STUDY */
+.tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font-family:var(--mono);font-size:.75rem;padding:4px 10px;background:var(--panel-2);border-left:2px solid var(--k,var(--cyan))}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;font-family:var(--mono);font-size:.75rem;letter-spacing:.08em}
+.facts dt{color:var(--dim);text-transform:uppercase;letter-spacing:.16em}
+.facts dd{margin:0;color:var(--text)}
+.prose{display:flex;flex-direction:column;gap:18px;max-width:68ch;color:var(--soft);font-size:1.125rem}
+.prose strong{color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.card{--k:var(--cyan)}
+.card .cut{--edge:linear-gradient(140deg,var(--k),var(--line) 55%);height:100%}
+.card .in{display:flex;flex-direction:column;gap:12px}
+.card .id{font-family:var(--mono);font-size:.625rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;gap:10px}
+.card .id b{color:var(--k);font-weight:700}
+.card h3{color:var(--k)}
+.card p{color:var(--soft);font-size:.9375rem}
+.board{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
+.board span{padding:3px 9px;background:var(--panel-2);color:var(--text)}
+.board .ok{color:#05060D;background:#3DFFB0}.board .re{color:#05060D;background:var(--pink)}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px;counter-reset:f}
+.flow li{counter-increment:f}
+.flow .in{display:flex;flex-direction:column;gap:8px}
+.flow .in::before{content:"0" counter(f);font-family:var(--display);font-weight:900;font-style:italic;font-stretch:50%;font-size:2.6rem;line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--k,var(--violet))}
+.flow p{color:var(--soft);font-size:.9375rem}
+.pull{font-family:var(--display);font-weight:800;font-style:italic;font-stretch:70%;text-transform:uppercase;font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1;max-width:28ch;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.next{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.next li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding-block:14px;border-bottom:1px solid var(--line);color:var(--soft)}
+.next li::before{content:">";font-family:var(--mono);font-weight:700;color:var(--yellow)}
+.back{display:flex;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+<div class="atmo" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+
+<div class="hud">
+  <div class="hud-row">
+    <a href="index.html" style="white-space:nowrap"><b>KL</b><span class="clock"> // Back to file</span></a>
+    <span id="chapter">00 // Case file</span>
+    <nav class="nav" aria-label="Site"><a href="index.html">Home</a><a class="on" href="index.html#projects">Work</a><a href="index.html#channel">Contact</a></nav>
+    <span class="right"><span class="clock">Ottawa <b id="clock">--:--:--</b></span><span>Sync <b id="pct">000</b>%</span></span>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+</div>
+
+<header class="top" data-ch="00 // Case file">
+  <div class="top-in">
+    <div>
+      <div class="boot" aria-hidden="true"><span>&gt; Case file: Project 003</span><span>&gt; Status: active, in daily use</span></div>
+      <h1>Second Brain</h1>
+      <div class="role">Private, local-first AI agent system <i>//</i> Case study</div>
+    </div>
+    <div class="brief">
+      <dl class="facts"><dt>Role</dt><dd>Designer and builder, end to end</dd><dt>Runs on</dt><dd>A single Apple Silicon laptop</dd><dt>Status</dt><dd>In daily use, still extending</dd></dl>
+      <ul class="tags"><li>Local AI</li><li>AI agents</li><li>Privacy</li><li>Automation</li><li>Obsidian</li></ul>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="chapter" id="overview" data-ch="01 // Overview" style="--c:var(--cyan)">
+  <div class="ch"><span class="num" aria-hidden="true">01</span><div class="t"><span class="kick">Chapter 01 // Overview</span><h2>A private team of AI agents</h2></div></div>
+  <div class="prose">
+    <p>Second Brain is a personal AI system I designed and built: a team of specialized AI agents that run mostly on a single laptop, organized around a private knowledge base.</p>
+    <p>The agents organize knowledge, coach reflection, write and test software, research, and help me think through business decisions. <strong>The sensitive information they work with never leaves the machine.</strong></p>
+  </div>
+</section>
+
+<section class="chapter" id="problem" data-ch="02 // The problem" style="--c:var(--pink)">
+  <div class="ch"><span class="num" aria-hidden="true">02</span><div class="t"><span class="kick">Chapter 02 // The problem</span><h2>Capable or private. Pick one?</h2></div></div>
+  <div class="prose">
+    <p>Most people and businesses face the same tradeoff with AI. The most capable tools want your data, and the private options feel limited.</p>
+    <p>Client records, internal documents, family finances and personal notes are exactly what you would want AI help with, and exactly what you should not hand to a third party. I set out to prove that tradeoff is not necessary.</p>
+  </div>
+</section>
+
+<section class="chapter" id="principles" data-ch="03 // Design principles" style="--c:var(--amber)">
+  <div class="ch"><span class="num" aria-hidden="true">03</span><div class="t"><span class="kick">Chapter 03 // Design principles</span><h2>Five rules the system is built on</h2></div></div>
+  <div class="grid">
+    <article class="card" style="--k:var(--cyan)"><div class="cut"><div class="in">
+      <div class="id"><span>Principle 01</span><b>Privacy</b></div>
+      <h3>Data stays where it belongs</h3>
+      <p>Sensitive knowledge is processed on hardware the owner controls. Cloud AI is a deliberate, approved exception that receives only the minimum context a task needs.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--pink)"><div class="cut"><div class="in">
+      <div class="id"><span>Principle 02</span><b>Structure</b></div>
+      <h3>A team of specialists</h3>
+      <p>Each agent has one role, its own permissions and its own limits, the way you would structure a real team.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--amber)"><div class="cut"><div class="in">
+      <div class="id"><span>Principle 03</span><b>Trust</b></div>
+      <h3>Guardrails in configuration</h3>
+      <p>Agents never delete anything, only archive it. Anything that spends money, contacts people or cannot be undone waits for human approval. Limits live in configuration, not in the AI&rsquo;s good behaviour.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--violet)"><div class="cut"><div class="in">
+      <div class="id"><span>Principle 04</span><b>Repeatable</b></div>
+      <h3>Built to be reproduced</h3>
+      <p>A single command creates a new agent with its own role, permissions and workspace, so the system grows without becoming fragile.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--yellow)"><div class="cut"><div class="in">
+      <div class="id"><span>Principle 05</span><b>Cost</b></div>
+      <h3>Runs on ordinary hardware</h3>
+      <p>No server room and no per-seat AI subscription for routine work.</p>
+    </div></div></article>
+  </div>
+</section>
+
+<section class="chapter" id="how" data-ch="04 // How it works" style="--c:var(--violet)">
+  <div class="ch"><span class="num" aria-hidden="true">04</span><div class="t"><span class="kick">Chapter 04 // How it works</span><h2>Under the hood</h2></div></div>
+  <div class="grid">
+    <article class="card" style="--k:var(--cyan)"><div class="cut"><div class="in">
+      <div class="id"><span>Layer 01</span><b>Model</b></div>
+      <h3>Local AI model</h3>
+      <p>An efficient open-weight model runs directly on an Apple Silicon laptop. It handles long documents, up to 128k tokens of context, and can read screenshots and images.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--violet)"><div class="cut"><div class="in">
+      <div class="id"><span>Layer 02</span><b>Framework</b></div>
+      <h3>Agent framework</h3>
+      <p>Each agent is defined by a personality and rules file, a configuration that controls which model, tools and skills it can use, and its own memory. Each toolset is trimmed to only what the job needs, which keeps the agent focused and predictable.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--pink)"><div class="cut"><div class="in">
+      <div class="id"><span>Layer 03</span><b>Tooling</b></div>
+      <h3>Custom tooling</h3>
+      <p>I wrote a setup command that builds a complete new agent in one step, and can isolate agents that handle private data or connect to accounts.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--amber)"><div class="cut"><div class="in">
+      <div class="id"><span>Layer 04</span><b>Outputs</b></div>
+      <h3>Organized outputs</h3>
+      <p>Every agent writes reports, plans and results to its own reviewable workspace. Projects follow a standard layout with specs, notes, handoffs and QA tracking.</p>
+    </div></div></article>
+  </div>
+  <h3>Controlled escalation</h3>
+  <p class="narr">When a local agent gets stuck, it can ask a more powerful cloud model for help, but only through a gate I control.</p>
+  <ol class="flow">
+    <li style="--k:var(--cyan)"><div class="cut" style="--edge:linear-gradient(140deg,var(--cyan),var(--line) 55%)"><div class="in"><h3>Stuck</h3><p>A local agent hits a problem it cannot solve on its own.</p></div></div></li>
+    <li style="--k:var(--violet)"><div class="cut" style="--edge:linear-gradient(140deg,var(--violet),var(--line) 55%)"><div class="in"><h3>Request</h3><p>It writes a concise, cleaned-up request with only the context the task needs.</p></div></div></li>
+    <li style="--k:var(--yellow)"><div class="cut" style="--edge:linear-gradient(140deg,var(--yellow),var(--line) 55%)"><div class="in"><h3>Approve</h3><p>Nothing is sent until I approve it.</p></div></div></li>
+    <li style="--k:var(--pink)"><div class="cut" style="--edge:linear-gradient(140deg,var(--pink),var(--line) 55%)"><div class="in"><h3>Act</h3><p>The answer comes back as clear steps the local agent can act on.</p></div></div></li>
+  </ol>
+</section>
+
+<section class="chapter" id="team" data-ch="05 // The agent team" style="--c:var(--cyan)">
+  <div class="ch"><span class="num" aria-hidden="true">05</span><div class="t"><span class="kick">Chapter 05 // The agent team</span><h2>One role per agent</h2></div></div>
+  <div class="grid">
+    <article class="card" style="--k:var(--cyan)"><div class="cut"><div class="in">
+      <div class="id"><span>Agent 01</span><b>Knowledge</b></div>
+      <h3>Organizer</h3>
+      <p>Indexes the knowledge base and recommends how to file and connect information. It recommends, but never edits.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--violet)"><div class="cut"><div class="in">
+      <div class="id"><span>Agent 02</span><b>Offline</b></div>
+      <h3>Journal coach</h3>
+      <p>A private reflection partner that runs entirely offline.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--pink)"><div class="cut"><div class="in">
+      <div class="id"><span>Agents 03 + 04</span><b>Build</b></div>
+      <h3>Developer and QA tester</h3>
+      <p>A working pair that shares a task board. Only QA can sign off on work, and it checks the interface visually from screenshots.</p>
+      <div class="board" aria-label="Task board states: Open, Fixed, then Verified or Reopened"><span>Open</span>&rarr;<span>Fixed</span>&rarr;<span class="ok">Verified</span>/<span class="re">Reopened</span></div>
+    </div></div></article>
+    <article class="card" style="--k:var(--amber)"><div class="cut"><div class="in">
+      <div class="id"><span>Agent 05</span><b>Escalation</b></div>
+      <h3>Cloud advisor</h3>
+      <p>The escalation specialist. It writes detailed plans and unblocks local agents, seeing only what it is given.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--yellow)"><div class="cut"><div class="in">
+      <div class="id"><span>Agents 06 to 08</span><b>In progress</b></div>
+      <h3>Business team</h3>
+      <p>A strategy partner, a researcher that runs parallel investigations and merges them into one report, and a marketing agent that manages ad spend within hard caps and asks before going over. They work from a separate business knowledge base.</p>
+    </div></div></article>
+  </div>
+</section>
+
+<section class="chapter" id="why" data-ch="06 // Why it matters" style="--c:var(--pink)">
+  <div class="ch"><span class="num" aria-hidden="true">06</span><div class="t"><span class="kick">Chapter 06 // Why it matters</span><h2>A pattern, not a one-off</h2></div></div>
+  <p class="pull">The architecture is not specific to me.</p>
+  <div class="prose">
+    <p>A private local model for sensitive work, specialist agents with clear roles, a controlled path to stronger cloud models, and human approval at the important points. The same pattern fits a small firm that cannot put client data in a chatbot, a household that wants a private assistant, or a team that wants automation it can audit.</p>
+    <p>Building it end to end showed me where the real work is: drawing trust boundaries, tuning AI to real-world hardware, and making agents dependable enough to rely on every day.</p>
+  </div>
+</section>
+
+<section class="chapter" id="status" data-ch="07 // Status" style="--c:var(--yellow)">
+  <div class="ch"><span class="num" aria-hidden="true">07</span><div class="t"><span class="kick">Chapter 07 // Status</span><h2>In daily use</h2></div></div>
+  <p class="narr">I use it every day and am still extending it. Next on the list:</p>
+  <ul class="next"><li>The business agent team</li><li>Scheduled overnight jobs</li><li>Direct agent-to-agent automation between the developer and QA</li></ul>
+  <div class="back"><a class="btn ghost" href="index.html#projects">Back to all projects</a></div>
+</section>
+
+<footer class="end mono">
+  <div class="cols">
+    <div class="col"><b>Operator file</b><a href="index.html#loadout">Loadout</a><a href="index.html#log">Mission log</a><a href="index.html#results">Results</a><a href="index.html#projects">Projects</a><a href="index.html#codec">Recommendations</a></div>
+    <div class="col"><b>Contact</b><a href="mailto:kyle.leblanc88@gmail.com">kyle.leblanc88@gmail.com</a><a href="https://www.leblancsoftwaresolutions.com" target="_blank" rel="noopener">LeBlancSoftwareSolutions.com</a><span>Ottawa, Canada // Remote friendly</span></div>
+  </div>
+  <div class="sig"><span>End of transmission</span><span>Kyle J. LeBlanc // Ottawa // 2026</span></div>
+</footer>
+</main>
+
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  var prog=$('prog'), pct=$('pct'), chapter=$('chapter'), raf=0;
+  var secs=[].slice.call(document.querySelectorAll('[data-ch]')), cur=-1;
+  function onScroll(){
+    raf=0;
+    var max=document.documentElement.scrollHeight-innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+    prog.style.transform='scaleX('+p+')';
+    pct.textContent=('00'+Math.round(p*100)).slice(-3);
+    var mid=scrollY+innerHeight*0.45, n=0;
+    secs.forEach(function(s,i){if(s.getBoundingClientRect().top+scrollY<=mid)n=i;});
+    if(n!==cur){cur=n;chapter.textContent=secs[n].dataset.ch;}
+  }
+  function kick(){if(!raf)raf=requestAnimationFrame(onScroll);}
+  addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick,{passive:true});onScroll();
+  var clock=$('clock'), fmt=null;
+  try{fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});}catch(e){}
+  function tock(){if(fmt&&!document.hidden)clock.textContent=fmt.format(new Date());}
+  tock();setInterval(tock,1000);
+})();
+</script>
+</body>
+</html>
