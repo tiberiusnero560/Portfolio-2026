@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Hire Kyle LeBlanc: full stack web apps, APIs, AI integration, automation, performance work and architecture. Browse services and send a project brief.">
+<meta name="theme-color" content="#04050C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Hire Kyle LeBlanc | Services and Contact</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,50..125,100..900;1,50..125,100..900&family=Chakra+Petch:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+:root{
+  color-scheme:dark;
+  --void:#04050C; --panel:#0A0D1A; --panel-2:#10142A; --line:#232A4D;
+  --text:#EEF2FF; --soft:#C9D1F5; --dim:#8D97C4;
+  --cyan:#00F0FF; --violet:#8A5CFF; --pink:#FF2A6D; --amber:#FFB800; --yellow:#FCEE0A;
+  --grad:linear-gradient(100deg,#00F0FF 0%,#8A5CFF 38%,#FF2A6D 70%,#FFB800 100%);
+  --display:"Saira","Arial Narrow",Impact,sans-serif;
+  --body:"Chakra Petch","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --cut:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:72px}
+body{background:var(--void);color:var(--text);font-family:var(--body);font-size:1.0625rem;line-height:1.6;overflow-x:clip}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+::selection{background:var(--pink);color:#fff}
+
+/* atmosphere */
+.atmo{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(60vw 50vh at 85% 10%,rgba(138,92,255,.20),transparent 70%),
+    radial-gradient(50vw 50vh at 5% 70%,rgba(255,42,109,.13),transparent 70%),
+    radial-gradient(45vw 40vh at 70% 95%,rgba(0,240,255,.10),transparent 70%)}
+.atmo::after{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:linear-gradient(rgba(35,42,77,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(35,42,77,.55) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 80%)}
+.scan{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.07;background:repeating-linear-gradient(0deg,#000 0 1px,transparent 1px 3px)}
+
+/* HUD */
+.hud{position:fixed;left:0;right:0;top:0;z-index:40;padding:env(safe-area-inset-top,0px) clamp(16px,4vw,48px) 0;
+  background:linear-gradient(rgba(4,5,12,.92),rgba(4,5,12,.72));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hud-row{display:flex;align-items:center;justify-content:space-between;gap:16px;height:46px;
+  font-family:var(--mono);font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.hud b{color:var(--text);font-weight:700}
+.hud a{text-decoration:none;color:var(--dim);transition:color .3s}
+.hud a:hover{color:var(--cyan)}
+#chapter{display:none;color:var(--cyan);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (min-width:1280px){#chapter{display:block}}
+.hud .right{display:flex;gap:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{height:2px;background:var(--line);margin-inline:calc(clamp(16px,4vw,48px)*-1)}
+.bar i{display:block;height:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(0);will-change:transform}
+
+.wrap{position:relative;z-index:1;max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,48px)}
+.mono{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+
+/* cut-corner panel */
+.cut{padding:1px;background:var(--edge,var(--line));
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.cut>.in{position:relative;height:100%;background:var(--panel);padding:clamp(18px,3vw,30px);overflow:hidden;
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-stretch:112%;font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.8125rem;
+  text-decoration:none;padding:13px 22px;border:0;cursor:pointer;color:#05060D;background:var(--grad);background-size:220% 100%;background-position:0 0;
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:background-position .6s var(--ease),transform .5s var(--spring)}
+.btn:hover{background-position:100% 0}
+.btn:active{transform:scale(.96);transition-duration:.12s}
+.btn.ghost{background:var(--panel-2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{color:var(--cyan)}
+.btn[disabled]{opacity:.55;cursor:progress}
+
+/* HEADER */
+.top{position:relative;z-index:1;padding:clamp(110px,18vw,170px) clamp(16px,4vw,48px) clamp(40px,6vw,72px)}
+.top-in{max-width:1200px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px 40px;align-items:end}
+.boot{font-family:var(--mono);font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);display:flex;flex-direction:column;gap:2px;margin-bottom:14px}
+.boot span:last-child{color:var(--yellow)}
+h1{margin:0;font-family:var(--display);font-weight:900;font-style:italic;font-stretch:50%;text-transform:uppercase;
+  font-size:clamp(4rem,15vw,11rem);line-height:.82;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em}
+.role{font-family:var(--display);font-stretch:118%;font-weight:700;text-transform:uppercase;letter-spacing:.2em;font-size:clamp(.8rem,1.6vw,1.05rem);margin-top:18px;color:var(--soft)}
+.role i{font-style:normal;color:var(--pink)}
+.brief{display:flex;flex-direction:column;gap:16px;min-width:0}
+.brief p{color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* CHAPTERS */
+.chapter{position:relative;padding-block:clamp(64px,10vw,120px);display:flex;flex-direction:column;gap:clamp(28px,5vw,52px)}
+.chapter::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--grad);opacity:.6;transform:skewY(-.6deg)}
+.ch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(16px,3vw,36px);align-items:end}
+.num{font-family:var(--display);font-weight:900;font-style:italic;font-stretch:50%;font-size:clamp(5rem,20vw,15rem);line-height:.74;
+  color:transparent;-webkit-text-stroke:2px var(--c,var(--cyan));opacity:.9}
+.ch .t{display:flex;flex-direction:column;gap:10px;padding-bottom:6px;min-width:0}
+.kick{font-family:var(--mono);font-size:.6875rem;letter-spacing:.2em;text-transform:uppercase;color:var(--c,var(--cyan))}
+h2{margin:0;font-family:var(--display);font-weight:900;font-style:italic;font-stretch:62%;text-transform:uppercase;font-size:clamp(2.4rem,7vw,5rem);line-height:.9;text-wrap:balance}
+h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-transform:uppercase;letter-spacing:.02em;font-size:1.5rem;line-height:1.1}
+.narr{color:var(--dim);max-width:56ch;font-size:1.125rem}
+
+/* gentle entrance, no hidden-until-script states */
+@media (prefers-reduced-motion:no-preference){
+  .top-in>*,.chapter>*{animation:rise .9s var(--ease) both}
+  .top-in>*:nth-child(2){animation-delay:.12s}
+  @keyframes rise{from{opacity:0;transform:translate3d(0,24px,0)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* SERVICES */
+.filters{display:flex;flex-wrap:wrap;gap:10px}
+.filters button{font-family:var(--mono);font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);background:var(--panel-2);border:0;box-shadow:inset 0 0 0 1px var(--line);
+  padding:9px 16px;cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:color .3s,box-shadow .3s}
+.filters button:hover{color:var(--text)}
+.filters button[aria-pressed="true"]{color:#05060D;background:var(--cyan);box-shadow:none}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.svc{--k:var(--cyan)}
+.svc .cut{--edge:linear-gradient(140deg,var(--k),var(--line) 55%);height:100%;transition:transform .6s var(--ease)}
+.svc:hover .cut{transform:translateY(-4px)}
+.svc .in{display:flex;flex-direction:column;gap:14px}
+.svc .id{font-family:var(--mono);font-size:.625rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;gap:10px}
+.svc .id b{color:var(--k);font-weight:700}
+.svc h3{color:var(--k)}
+.svc p{color:var(--soft);font-size:.9375rem}
+.svc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.svc li{font-family:var(--mono);font-size:.75rem;padding:4px 10px;background:var(--panel-2);border-left:2px solid var(--k)}
+.svc .good{font-family:var(--mono);font-size:.6875rem;letter-spacing:.08em;color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
+.svc .good b{color:var(--text);font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-right:6px}
+.svc .btn{margin-top:auto;align-self:flex-start}
+
+/* PROCESS */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;counter-reset:s}
+.steps li{counter-increment:s}
+.steps .in{display:flex;flex-direction:column;gap:10px}
+.steps .in::before{content:"0" counter(s);font-family:var(--display);font-weight:900;font-style:italic;font-stretch:50%;font-size:3.2rem;line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--k,var(--pink))}
+.steps p{color:var(--soft);font-size:.9375rem}
+
+/* FORM */
+.form-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px 40px;align-items:start}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.f{display:flex;flex-direction:column;gap:7px;min-width:0}
+.f.full{grid-column:1/-1}
+label,.lab{font-family:var(--mono);font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+label i{font-style:normal;color:var(--pink)}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;color:var(--text);background:var(--panel-2);border:0;border-left:2px solid var(--line);
+  box-shadow:inset 0 0 0 1px var(--line);padding:12px 14px;border-radius:0;transition:box-shadow .25s,border-color .25s}
+input::placeholder,textarea::placeholder{color:#5E6896}
+input:hover,select:hover,textarea:hover{box-shadow:inset 0 0 0 1px #3A447A}
+input:focus,select:focus,textarea:focus{outline:0;border-left-color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan)}
+textarea{min-height:150px;resize:vertical}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--cyan) 50%),linear-gradient(135deg,var(--cyan) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+select option{background:var(--panel);color:var(--text)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.f.actions{flex-direction:row;flex-wrap:wrap;gap:14px;align-items:center}
+.status{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;min-height:1.4em}
+.status.ok{color:#3DFFB0}.status.err{color:var(--pink)}.status.info{color:var(--yellow)}
+.side{display:flex;flex-direction:column;gap:14px;color:var(--soft);font-size:.9375rem}
+.side .mail{font-family:var(--mono);font-size:.875rem;color:var(--text);overflow-wrap:anywhere}
+.side .links{color:var(--dim)}.side .links a{color:var(--cyan)}
+
+
+@media (max-width:820px){
+  .top-in,.form-wrap{grid-template-columns:minmax(0,1fr)}
+  form{grid-template-columns:minmax(0,1fr)}
+  .hud .clock{display:none}
+}
+
+/* top nav + footer */
+.hud .nav{display:flex;gap:18px;white-space:nowrap}
+.hud .nav a{text-decoration:none;color:var(--dim);transition:color .3s}
+.hud .nav a:hover{color:var(--cyan)}
+.hud .nav a.hire{color:var(--yellow);font-weight:700}
+.hud .nav a.hire:hover{color:var(--text)}
+.hud .nav a.on{color:var(--text)}
+.end{display:flex;flex-direction:column;gap:22px;padding-block:36px 44px;border-top:1px solid var(--line);color:var(--dim)}
+.end .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:22px 32px}
+.end .col{display:flex;flex-direction:column;gap:8px}
+.end .col b{color:var(--text);font-weight:700}
+.end .col a{text-decoration:none;color:var(--dim);transition:color .3s;overflow-wrap:anywhere}
+.end .col a:hover{color:var(--cyan)}
+.end .col a.hire{color:var(--yellow)}
+.end .sig{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:18px;border-top:1px solid var(--line)}
+@media (max-width:820px){.hud .nav{gap:12px}.hud .nav .hide-s{display:none}}
+</style>
+</head>
+<body>
+<div class="atmo" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+
+<div class="hud">
+  <div class="hud-row">
+    <a href="index.html" style="white-space:nowrap"><b>KL</b><span class="clock"> // Back to file</span></a>
+    <span id="chapter">00 // Open contracts</span>
+    <nav class="nav" aria-label="Site"><a href="index.html">Home</a><a class="hide-s" href="index.html#ops">Work</a><a class="on" href="#services">Services</a><a class="hire" href="#brief">Brief</a></nav>
+    <span class="right"><span class="clock">Ottawa <b id="clock">--:--:--</b></span><span>Sync <b id="pct">000</b>%</span></span>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+</div>
+
+<header class="top" data-ch="00 // Open contracts">
+  <div class="top-in">
+    <div>
+      <div class="boot" aria-hidden="true"><span>&gt; Contract board: open</span><span>&gt; Operator available for new missions</span></div>
+      <h1>Hire me</h1>
+      <div class="role">Full stack software engineer <i>//</i> Ottawa, Canada</div>
+    </div>
+    <div class="brief">
+      <p>Need a web app built, an API stabilised, an AI feature shipped or a slow system fixed? Browse what I take on, then send a short brief.</p>
+      <div class="cta"><a class="btn" href="#services">Browse services</a><a class="btn ghost" href="#brief">Send a brief</a></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="chapter" id="services" data-ch="01 // Services" style="--c:var(--cyan)">
+  <div class="ch"><span class="num" aria-hidden="true">01</span><div class="t"><span class="kick">Chapter 01 // Services</span><h2>What I take on</h2></div></div>
+  <p class="narr">Pick the closest match, or send a brief that does not fit any of them. Selecting a service fills in the form below.</p>
+  <div class="filters" role="group" aria-label="Filter services">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="build" aria-pressed="false">Build</button>
+    <button type="button" data-f="ai" aria-pressed="false">AI</button>
+    <button type="button" data-f="improve" aria-pressed="false">Improve</button>
+  </div>
+  <div class="services" id="grid">
+    <article class="svc" data-t="build" style="--k:var(--cyan)"><div class="cut"><div class="in">
+      <div class="id"><span>Service 01</span><b>Build</b></div>
+      <h3>Full stack web apps</h3>
+      <p>A complete product, front end and back end built as one system: clean interfaces, solid data model, tested and ready to grow.</p>
+      <ul><li>React</li><li>TypeScript</li><li>Next.js</li><li>Node.js</li><li>PostgreSQL</li></ul>
+      <p class="good"><b>Good for</b>MVPs, internal tools, dashboards, customer portals</p>
+      <button type="button" class="btn ghost" data-pick="Full stack web app">Request this</button>
+    </div></div></article>
+
+    <article class="svc" data-t="build" style="--k:var(--pink)"><div class="cut"><div class="in">
+      <div class="id"><span>Service 02</span><b>Build</b></div>
+      <h3>APIs and back ends</h3>
+      <p>Secure, well documented REST APIs and data layers designed for clean exchange between systems and straightforward deployment.</p>
+      <ul><li>Node.js</li><li>Express.js</li><li>Prisma</li><li>PostgreSQL</li><li>Redis</li></ul>
+      <p class="good"><b>Good for</b>Mobile app back ends, integrations, replacing a fragile back end</p>
+      <button type="button" class="btn ghost" data-pick="API or back end development">Request this</button>
+    </div></div></article>
+
+    <article class="svc" data-t="ai" style="--k:var(--violet)"><div class="cut"><div class="in">
+      <div class="id"><span>Service 03</span><b>AI</b></div>
+      <h3>AI and LLM integration</h3>
+      <p>Add language-model features to an existing product, and choose between local and cloud models based on privacy, cost, speed and quality.</p>
+      <ul><li>Cloud models</li><li>Local models</li><li>Model selection</li><li>Cost and latency</li></ul>
+      <p class="good"><b>Good for</b>Search and summarisation, assistants, document workflows, private deployments</p>
+      <button type="button" class="btn ghost" data-pick="AI or LLM integration">Request this</button>
+    </div></div></article>
+
+    <article class="svc" data-t="ai" style="--k:var(--amber)"><div class="cut"><div class="in">
+      <div class="id"><span>Service 04</span><b>AI</b></div>
+      <h3>Agentic automation</h3>
+      <p>Agents that plan, use tools and finish multi-step work on their own, built with OpenClaw and similar frameworks.</p>
+      <ul><li>OpenClaw</li><li>Tool use</li><li>Multi-step agents</li><li>Automation</li></ul>
+      <p class="good"><b>Good for</b>Repetitive back-office work, data gathering, report generation</p>
+      <button type="button" class="btn ghost" data-pick="Agentic automation">Request this</button>
+    </div></div></article>
+
+    <article class="svc" data-t="improve" style="--k:var(--yellow)"><div class="cut"><div class="in">
+      <div class="id"><span>Service 05</span><b>Improve</b></div>
+      <h3>Performance and code audits</h3>
+      <p>Find what is slow or brittle and fix it: queues for heavy work, database tuning, clustering, ORM migrations, and a written plan you can act on.</p>
+      <ul><li>Profiling</li><li>Redis and Bull</li><li>DB tuning</li><li>Sequelize to Prisma</li></ul>
+      <p class="good"><b>Good for</b>Apps that slow down under load, legacy code, pre-launch reviews</p>
+      <button type="button" class="btn ghost" data-pick="Performance or code audit">Request this</button>
+    </div></div></article>
+
+    <article class="svc" data-t="improve" style="--k:var(--cyan)"><div class="cut"><div class="in">
+      <div class="id"><span>Service 06</span><b>Improve</b></div>
+      <h3>Architecture and deployment</h3>
+      <p>Systems that balance scalability, performance and maintainability, containerised and deployed to the cloud with a repeatable process.</p>
+      <ul><li>Microservices</li><li>Docker</li><li>AWS</li><li>Heroku</li></ul>
+      <p class="good"><b>Good for</b>Planning a rebuild, moving hosts, splitting a monolith</p>
+      <button type="button" class="btn ghost" data-pick="Architecture or deployment">Request this</button>
+    </div></div></article>
+  </div>
+</section>
+
+<section class="chapter" id="process" data-ch="02 // Process" style="--c:var(--pink)">
+  <div class="ch"><span class="num" aria-hidden="true">02</span><div class="t"><span class="kick">Chapter 02 // Process</span><h2>How a mission runs</h2></div></div>
+  <ol class="steps">
+    <li style="--k:var(--cyan)"><div class="cut" style="--edge:linear-gradient(140deg,var(--cyan),var(--line) 55%)"><div class="in"><h3>Brief</h3><p>You send the goal, the constraints and any deadline. Rough notes are fine.</p></div></div></li>
+    <li style="--k:var(--pink)"><div class="cut" style="--edge:linear-gradient(140deg,var(--pink),var(--line) 55%)"><div class="in"><h3>Scope</h3><p>We agree on what gets built, what it needs and how success will be judged.</p></div></div></li>
+    <li style="--k:var(--amber)"><div class="cut" style="--edge:linear-gradient(140deg,var(--amber),var(--line) 55%)"><div class="in"><h3>Build</h3><p>Work in small pieces you can see and react to, with tests alongside the code.</p></div></div></li>
+    <li style="--k:var(--violet)"><div class="cut" style="--edge:linear-gradient(140deg,var(--violet),var(--line) 55%)"><div class="in"><h3>Ship</h3><p>Deploy, document and hand over, so the system is easy for the next person to run.</p></div></div></li>
+  </ol>
+</section>
+
+<section class="chapter" id="brief" data-ch="03 // Send brief" style="--c:var(--yellow)">
+  <div class="ch"><span class="num" aria-hidden="true">03</span><div class="t"><span class="kick">Chapter 03 // Send brief</span><h2>Next mission: yours</h2></div></div>
+  <div class="form-wrap">
+    <div class="cut" style="--edge:var(--grad)"><div class="in">
+      <form id="contact" novalidate>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+        <div class="f"><label for="name">Name <i>*</i></label><input id="name" name="name" type="text" autocomplete="name" required maxlength="120" placeholder="Your name"></div>
+        <div class="f"><label for="email">Email <i>*</i></label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="you@company.com"></div>
+        <div class="f full"><label for="service">Service</label>
+          <select id="service" name="service">
+            <option value="Not sure yet">Not sure yet</option>
+            <option>Full stack web app</option>
+            <option>API or back end development</option>
+            <option>AI or LLM integration</option>
+            <option>Agentic automation</option>
+            <option>Performance or code audit</option>
+            <option>Architecture or deployment</option>
+            <option>Something else</option>
+          </select></div>
+        <div class="f"><label for="budget">Budget range</label>
+          <select id="budget" name="budget">
+            <option value="Not sure yet">Not sure yet</option>
+            <option>Under $2,000</option>
+            <option>$2,000 to $5,000</option>
+            <option>$5,000 to $15,000</option>
+            <option>$15,000+</option>
+          </select></div>
+        <div class="f"><label for="timeline">Timeline</label>
+          <select id="timeline" name="timeline">
+            <option value="Flexible">Flexible</option>
+            <option>As soon as possible</option>
+            <option>Within a month</option>
+            <option>Within 3 months</option>
+          </select></div>
+        <div class="f full"><label for="message">Project brief <i>*</i></label><textarea id="message" name="message" required maxlength="4000" placeholder="What are you trying to build or fix? Who is it for? Anything I should know about your current setup?"></textarea></div>
+        <div class="f full actions">
+          <button class="btn" type="submit" id="send">Transmit brief</button>
+          <span class="status" id="status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div></div>
+    <aside class="side">
+      <p>Prefer plain email? Write to me directly and include the same details.</p>
+      <p class="mail">kyle.leblanc88@gmail.com</p>
+      <p class="mono links">Company: <a href="https://www.leblancsoftwaresolutions.com" target="_blank" rel="noopener">LeBlancSoftwareSolutions.com</a></p>
+      <p class="mono links">Based in Ottawa, Canada. Remote friendly.</p>
+    </aside>
+  </div>
+</section>
+
+<footer class="end mono">
+  <div class="cols">
+    <div class="col"><b>Operator file</b><a href="index.html#loadout">Loadout</a><a href="index.html#log">Mission log</a><a href="index.html#results">Results</a><a href="index.html#ops">Operations</a><a href="index.html#codec">Recommendations</a></div>
+    <div class="col"><b>Work with me</b><a class="hire" href="hire-me.html">Hire me</a><a href="hire-me.html#services">Services</a><a href="hire-me.html#process">Process</a><a href="hire-me.html#brief">Send a brief</a></div>
+    <div class="col"><b>Contact</b><a href="mailto:kyle.leblanc88@gmail.com">kyle.leblanc88@gmail.com</a><a href="https://www.leblancsoftwaresolutions.com" target="_blank" rel="noopener">LeBlancSoftwareSolutions.com</a><span>Ottawa, Canada // Remote friendly</span></div>
+  </div>
+  <div class="sig"><span>End of transmission</span><span>Kyle J. LeBlanc // Ottawa // 2026</span></div>
+</footer>
+</main>
+
+<script>
+(function(){
+  /* ============ CONFIG ============
+     Contact form delivery: Web3Forms (https://web3forms.com).
+     1) Enter kyle.leblanc88@gmail.com there to get a free access key by email.
+     2) Paste the key below. It is meant to be public, so it is safe in this file.
+     Until a key is set, the form falls back to opening the visitor's email app. */
+  var ACCESS_KEY='YOUR_WEB3FORMS_ACCESS_KEY';
+  var TO_EMAIL='kyle.leblanc88@gmail.com';
+
+  function $(id){return document.getElementById(id);}
+  function $$(s,c){return [].slice.call((c||document).querySelectorAll(s));}
+
+  /* ============ HUD: progress, clock ============ */
+  var prog=$('prog'), pct=$('pct'), chapter=$('chapter'), raf=0;
+  var secs=$$('[data-ch]'), cur=0;
+  function onScroll(){
+    raf=0;
+    var max=document.documentElement.scrollHeight-innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+    prog.style.transform='scaleX('+p+')';
+    pct.textContent=('00'+Math.round(p*100)).slice(-3);
+    var mid=scrollY+innerHeight*0.45, n=0;
+    secs.forEach(function(s,i){if(s.getBoundingClientRect().top+scrollY<=mid)n=i;});
+    if(n!==cur||!chapter.dataset.set){cur=n;chapter.dataset.set='1';chapter.textContent=secs[n].dataset.ch;}
+  }
+  function kick(){if(!raf)raf=requestAnimationFrame(onScroll);}
+  addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick,{passive:true});onScroll();
+
+  var clock=$('clock'), fmt=null;
+  try{fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});}catch(e){}
+  function tock(){if(fmt&&!document.hidden)clock.textContent=fmt.format(new Date());}
+  tock();setInterval(tock,1000);
+
+  /* ============ service filters ============ */
+  var filters=$$('.filters button'), cards=$$('.svc');
+  filters.forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=b.dataset.f;
+      filters.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      cards.forEach(function(c){c.hidden=!(f==='all'||c.dataset.t===f);});
+    });
+  });
+
+  /* ============ pick a service -> fill form ============ */
+  var service=$('service');
+  function setService(v){
+    for(var i=0;i<service.options.length;i++){
+      if((service.options[i].value||service.options[i].text)===v){service.selectedIndex=i;return true;}
+    }
+    return false;
+  }
+  $$('[data-pick]').forEach(function(b){
+    b.addEventListener('click',function(){
+      setService(b.dataset.pick);
+      $('brief').scrollIntoView({behavior:'smooth',block:'start'});
+      setTimeout(function(){try{$('name').focus({preventScroll:true});}catch(e){$('name').focus();}},500);
+    });
+  });
+  try{var q=new URLSearchParams(location.search).get('service');if(q)setService(q);}catch(e){}
+
+  /* ============ contact form ============ */
+  var form=$('contact'), send=$('send'), status=$('status');
+  function say(msg,cls){status.className='status '+(cls||'');status.textContent=msg;}
+  function valid(d){
+    if(!d.name.trim()){say('Please enter your name.','err');$('name').focus();return false;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())){say('Please enter a valid email address.','err');$('email').focus();return false;}
+    if(d.message.trim().length<10){say('Please add a few details about the project.','err');$('message').focus();return false;}
+    return true;
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d={};new FormData(form).forEach(function(v,k){d[k]=String(v);});
+    if(form.elements.botcheck.checked)return;           // spam trap
+    if(!valid(d))return;
+    var subject='Portfolio inquiry: '+d.service+' ('+d.name.trim()+')';
+
+    if(ACCESS_KEY.indexOf('YOUR_')===0){                 // no key yet: open email app instead
+      var body='Name: '+d.name+'\nEmail: '+d.email+'\nService: '+d.service+'\nBudget: '+d.budget+'\nTimeline: '+d.timeline+'\n\n'+d.message;
+      location.href='mailto:'+TO_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      say('Opening your email app. If nothing opens, write to '+TO_EMAIL+'.','info');
+      return;
+    }
+
+    send.disabled=true;say('Transmitting...','info');
+    fetch('https://api.web3forms.com/submit',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        access_key:ACCESS_KEY,subject:subject,from_name:'Portfolio contact form',replyto:d.email,
+        name:d.name,email:d.email,service:d.service,budget:d.budget,timeline:d.timeline,message:d.message
+      })
+    }).then(function(r){return r.json().then(function(j){return {ok:r.ok&&j.success,j:j};});})
+    .then(function(res){
+      if(res.ok){form.reset();say('Brief received. I will reply to your email.','ok');}
+      else throw new Error((res.j&&res.j.message)||'Send failed');
+    }).catch(function(){
+      say('Could not send. Please email '+TO_EMAIL+' directly.','err');
+    }).then(function(){send.disabled=false;});
+  });
+})();
+</script>
+</body>
+</html>
