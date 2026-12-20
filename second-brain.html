@@ -166,6 +166,7 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
 .next li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding-block:14px;border-bottom:1px solid var(--line);color:var(--soft)}
 .next li::before{content:">";font-family:var(--mono);font-weight:700;color:var(--yellow)}
 .back{display:flex;flex-wrap:wrap;gap:12px}
+.related .in{display:flex;flex-direction:column;gap:12px}
 </style>
 </head>
 <body>
@@ -324,6 +325,12 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
   <div class="ch"><span class="num" aria-hidden="true">07</span><div class="t"><span class="kick">Chapter 07 // Status</span><h2>In daily use</h2></div></div>
   <p class="narr">I use it every day and am still extending it. Next on the list:</p>
   <ul class="next"><li>The business agent team</li><li>Scheduled overnight jobs</li><li>Direct agent-to-agent automation between the developer and QA</li></ul>
+  <div class="cut related" style="--edge:linear-gradient(140deg,var(--cyan),var(--line) 55%)"><div class="in">
+    <span class="kick" style="color:var(--cyan)">Next stage</span>
+    <h3>Home AI Cluster</h3>
+    <p style="color:var(--soft)">The same system, scaled from one laptop to three machines I already owned: a main model host, a GPU node for AI video, and an overnight server.</p>
+    <a class="btn ghost" href="home-ai-cluster.html" style="align-self:flex-start">Read the next case study</a>
+  </div></div>
   <div class="back"><a class="btn ghost" href="index.html#projects">Back to all projects</a></div>
 </section>
 

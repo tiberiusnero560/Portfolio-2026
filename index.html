@@ -367,6 +367,23 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
 .hm-graph{border-left:1px solid #1C2240;display:flex;align-items:center;justify-content:center;padding:1em}
 .hm-graph svg{width:100%;height:auto;max-height:100%}
 
+/* Home AI Cluster (three nodes) */
+.m-cl{background:#090C1A;color:#E6E9FA;display:flex;flex-direction:column;gap:1.1em;padding:1.4em 1.6em;font-family:var(--body)}
+.cl-top{display:flex;justify-content:space-between;align-items:center}
+.cl-top strong{font-family:var(--display);font-weight:800;font-size:1.6em}
+.cl-top span{font-family:var(--mono);font-size:.8em;color:#05060D;background:#3DFFB0;padding:.25em .7em}
+.cl-nodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9em;flex:1;min-height:0}
+.cl-n{background:#10142A;border-top:3px solid var(--n);padding:1em;display:flex;flex-direction:column;gap:.45em;min-width:0}
+.cl-n small{font-family:var(--mono);font-size:.72em;letter-spacing:.14em;text-transform:uppercase;color:#6E78A8}
+.cl-n b{font-family:var(--display);font-weight:800;font-size:1.25em;color:var(--n)}
+.cl-n span{font-family:var(--mono);font-size:.78em;color:#8D97C4}
+.cl-n em{font-style:normal;font-family:var(--mono);font-size:.82em;color:#D7DCF7;margin-top:auto}
+.cl-n i{display:block;height:.45em;background:#1E2546;position:relative}
+.cl-n i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--n)}
+.cl-log{font-family:var(--mono);font-size:.9em;background:#121735;border-left:3px solid #3DFFB0;padding:.7em .9em;color:#D7DCF7}
+.cl-log .p{color:#3DFFB0}
+.cl-log i{display:inline-block;width:.55em;height:1em;background:#3DFFB0;vertical-align:-.15em;margin-left:.2em;animation:caret 1s steps(1) infinite}
+
 @media (max-width:820px){
   .op .in{grid-template-columns:minmax(0,1fr);grid-template-rows:170px auto;height:auto}
   .shot{order:-1}
@@ -375,6 +392,7 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
   .sx{font-size:7.5px}
   .m-cs{grid-template-columns:1fr}.cs-term{display:none}
   .m-hm{grid-template-columns:minmax(0,1fr) 34%}.hm-side{display:none}
+  .cl-n span{display:none}.cl-log{display:none}
 }
 @media (min-height:640px) and (min-width:821px),(min-height:720px){
   .op{position:sticky;top:calc(60px + var(--i)*12px)}
@@ -545,7 +563,7 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
 </section>
 
 <section class="chapter" id="projects" data-ch="04 // Projects" style="--c:var(--yellow)">
-  <div class="ch"><span class="num" aria-hidden="true">04</span><div class="t"><span class="kick"><span class="kt">Chapter 04 // Projects</span></span><h2>Five projects on file</h2></div></div>
+  <div class="ch"><span class="num" aria-hidden="true">04</span><div class="t"><span class="kick"><span class="kt">Chapter 04 // Projects</span></span><h2>Six projects on file</h2></div></div>
   <p class="narr" data-r>Client work, company work, and the projects that built the skills. Keep scrolling to flip through the file.</p>
   <div class="ops">
     <article class="op" data-s="complete" style="--i:0" data-r><div class="cut"><div class="in">
@@ -579,8 +597,24 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
         </div></div></figure>
     </div></div></article>
 
+    <article class="op" data-s="active" style="--i:3" data-r><div class="cut"><div class="in">
+      <div class="body"><div class="meta"><span class="st">In progress</span><span>Project 004</span><span>AI infrastructure</span></div>
+        <h3>Home AI Cluster</h3><p>Three machines I already owned, turned into a private AI cluster over 2.5 Gb Ethernet. A main model on a MacBook Pro, AI video generation on a 2080 Ti, and an overnight server for long jobs, with a clear path to scale.</p><a href="home-ai-cluster.html">Read the case study</a>
+        <ul class="kit"><li>Local AI</li><li>Infrastructure</li><li>AI video</li><li>Networking</li><li>Privacy</li></ul></div>
+      <figure class="shot" aria-label="Interface preview of the three-machine AI cluster and its roles"><div class="bar"><i></i><i></i><i></i><span>cluster / status</span><em>Preview</em></div>
+        <div class="scr"><div class="sx m-cl">
+          <div class="cl-top"><strong>Home AI Cluster</strong><span>2.5 GbE</span></div>
+          <div class="cl-nodes">
+            <div class="cl-n" style="--n:#00F0FF"><small>Node 01</small><b>Main model</b><span>MacBook Pro // 48 GB</span><em>~40&ndash;70 tok/s</em><i style="--w:72%"></i></div>
+            <div class="cl-n" style="--n:#FF2A6D"><small>Node 02</small><b>GPU media</b><span>RTX 2080 Ti // 11 GB</span><em>Wan 2.2 // clip 04/12</em><i style="--w:33%"></i></div>
+            <div class="cl-n" style="--n:#FFB800"><small>Node 03</small><b>Overnight</b><span>i7 // 64 GB // CPU</span><em>Queue: 6 jobs</em><i style="--w:54%"></i></div>
+          </div>
+          <div class="cl-log"><span class="p">&gt;</span> route: summary &rarr; overnight queue<i></i></div>
+        </div></div></figure>
+    </div></div></article>
+
     <article class="op" data-s="complete" style="--i:3" data-r><div class="cut"><div class="in">
-      <div class="body"><div class="meta"><span class="st">Complete</span><span>Project 004</span><span>Redesign</span></div>
+      <div class="body"><div class="meta"><span class="st">Complete</span><span>Project 005</span><span>Redesign</span></div>
         <h3>Portfolio website redesign</h3><p>The previous version of this site, rebuilt on Next.js to improve performance, security and maintainability.</p>
         <ul class="kit"><li>Next.js</li><li>JavaScript</li><li>HTML, CSS</li></ul></div>
       <figure class="shot" aria-label="Interface preview of the previous portfolio website"><div class="bar"><i></i><i></i><i></i><span>kyleleblanc.ca // 2024</span><em>Preview</em></div>
@@ -591,8 +625,8 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
         </div></div></figure>
     </div></div></article>
 
-    <article class="op" data-s="training" style="--i:4" data-r><div class="cut"><div class="in">
-      <div class="body"><div class="meta"><span class="st">Training</span><span>Project 005</span><span>Foundations</span></div>
+    <article class="op" data-s="training" style="--i:5" data-r><div class="cut"><div class="in">
+      <div class="body"><div class="meta"><span class="st">Training</span><span>Project 006</span><span>Foundations</span></div>
         <h3>Harvard CS50</h3><p>The course that laid the foundation: problem solving with and without code, across domains from cryptography to finance to forensics.</p>
         <ul class="kit"><li>C, Python, SQL</li><li>JavaScript</li><li>Django, React</li></ul></div>
       <figure class="shot" aria-label="Interface preview of a CS50 problem set in a code editor"><div class="bar"><i></i><i></i><i></i><span>pset1 / mario.c</span><em>Preview</em></div>
