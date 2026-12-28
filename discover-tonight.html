@@ -211,7 +211,7 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
       <div class="role">Nightlife discovery platform <i>//</i> Case study</div>
     </div>
     <div class="brief">
-      <dl class="facts"><dt>Role</dt><dd>Founder and CTO</dd><dt>Runs in</dt><dd>The browser, no app to download</dd><dt>Price</dt><dd>Free for guests</dd><dt>Status</dt><dd>Active, newly launched</dd></dl>
+      <dl class="facts"><dt>Role</dt><dd>Founder and CTO</dd><dt>Runs in</dt><dd>The browser, no app to download</dd><dt>Price</dt><dd>Free for guests</dd><dt>Status</dt><dd>Live, no customers yet</dd></dl>
       <ul class="tags"><li>React</li><li>Supabase</li><li>Vercel</li><li>PWA</li><li>MCP</li></ul>
     </div>
   </div>
@@ -223,7 +223,7 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
   <div class="ch"><span class="num" aria-hidden="true">01</span><div class="t"><span class="kick">Chapter 01 // Overview</span><h2>Know before you go</h2></div></div>
   <div class="prose">
     <p>DiscoverTonight.city shows what a bar or club is like right now: the line, the crowd, the cover, the music and the price of a pint. The answers come from people who are already inside, each with a confidence score.</p>
-    <p>I founded it because I love a good night out and got tired of planning one through stale listings, venue ads and group-chat guesses.</p>
+    <p>I built it because I wanted it to exist. People have been trying to solve this for some time, and I was tired of planning nights out through stale listings, venue ads and group-chat guesses.</p>
   </div>
   <figure class="figure"><div class="cut"><div class="in"><img src="img/discovertonight-home.jpg" width="1500" height="786" alt="DiscoverTonight.city home page with the headline Know before you go and example reports for wait, cover, music and drink prices" loading="lazy" decoding="async"></div></div><figcaption>The DiscoverTonight.city home page.</figcaption></figure>
   <div class="back"><a class="btn" href="https://discovertonight.city" target="_blank" rel="noopener">Visit DiscoverTonight.city</a></div>
@@ -253,7 +253,7 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
 <section class="chapter" id="challenge" data-ch="03 // The challenge" style="--c:var(--amber)">
   <div class="ch"><span class="num" aria-hidden="true">03</span><div class="t"><span class="kick">Chapter 03 // The challenge</span><h2>The first version had the wrong reporters</h2></div></div>
   <div class="prose">
-    <p>I built the first version for venues. Bars got a dashboard to post their live status, specials and events. The data was only as fresh as the last time a busy owner logged in, and nobody updates a listing at 11 pm on a Friday.</p>
+    <p>I built the first version for venues. Bars got a dashboard to post their live status, specials and events. The catch is that the data can only be as fresh as the last time a busy owner logged in, and nobody updates a listing at 11 pm on a Friday.</p>
     <p>The people with the most up-to-date view of a bar are not behind the counter. They are in line, on the floor and at the table. <strong>So I rebuilt the product around them.</strong></p>
   </div>
   <ol class="flow">
@@ -303,32 +303,37 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
 <section class="chapter" id="built" data-ch="05 // What I built" style="--c:var(--yellow)">
   <div class="ch"><span class="num" aria-hidden="true">05</span><div class="t"><span class="kick">Chapter 05 // What I built</span><h2>More than a listings page</h2></div></div>
   <div class="grid">
+    <article class="card" style="--k:var(--yellow)"><div class="cut"><div class="in">
+      <div class="id"><span>Feature 01</span><b>Guests</b></div>
+      <h3>One view of the night</h3>
+      <p>Drink prices, vibe, atmosphere, age ranges, music genres and wait times, plus VIP options and loyalty rewards.</p>
+    </div></div></article>
     <article class="card" style="--k:var(--cyan)"><div class="cut"><div class="in">
-      <div class="id"><span>Feature 01</span><b>AI</b></div>
+      <div class="id"><span>Feature 02</span><b>AI</b></div>
       <h3>Ask your AI assistant</h3>
       <p>A read-only MCP server lets ChatGPT, Claude and other assistants look up venues directly, with no account or key. Answers link back to each venue page.</p>
     </div></div></article>
     <article class="card" style="--k:var(--pink)"><div class="cut"><div class="in">
-      <div class="id"><span>Feature 02</span><b>Groups</b></div>
+      <div class="id"><span>Feature 03</span><b>Groups</b></div>
       <h3>Join a Night</h3>
       <p>Pick a venue, a group size and a vibe, and let other groups ask to join.</p>
     </div></div></article>
     <article class="card" style="--k:var(--amber)"><div class="cut"><div class="in">
-      <div class="id"><span>Feature 03</span><b>People</b></div>
+      <div class="id"><span>Feature 04</span><b>People</b></div>
       <h3>Meet Tonight</h3>
       <p>See who else at the same venue is up for meeting. If both say yes, they go and say hi in person.</p>
     </div></div></article>
     <article class="card" style="--k:var(--violet)"><div class="cut"><div class="in">
-      <div class="id"><span>Feature 04</span><b>Venues</b></div>
+      <div class="id"><span>Feature 05</span><b>Venues</b></div>
       <h3>Venue dashboard</h3>
-      <p>Live status, prices and specials, events and hours, reservations, guest lists and a guest CRM, ready for when venues join.</p>
+      <p>A verified dashboard where a venue can reach its customers in real time, run specials and reward loyalty, alongside events, reservations and guest lists.</p>
     </div></div></article>
   </div>
 </section>
 
 <section class="chapter" id="status" data-ch="06 // Status" style="--c:var(--cyan)">
-  <div class="ch"><span class="num" aria-hidden="true">06</span><div class="t"><span class="kick">Chapter 06 // Status</span><h2>Newly launched</h2></div></div>
-  <p class="narr">The guest side is live and free. The work now is getting the first reports in each city, because every report makes the answers better for the next person.</p>
+  <div class="ch"><span class="num" aria-hidden="true">06</span><div class="t"><span class="kick">Chapter 06 // Status</span><h2>Built, live and early</h2></div></div>
+  <p class="narr">The site is live and free to use, but it does not have real customers yet. The next challenge is adoption: getting the first reports in a city, because every report makes the answers better for the next person.</p>
   <div class="back"><a class="btn ghost" href="second-brain.html">Next case study: Second Brain</a><a class="btn ghost" href="index.html#projects">Back to all projects</a></div>
 </section>
 
