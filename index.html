@@ -401,7 +401,22 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
   .op{top:calc(54px + var(--i)*8px)}
 }
 
-/* 05 codec */
+/* 05 company: a full-width band, deliberately calmer than the project deck above it */
+.company{isolation:isolate;--c:var(--cyan)}
+.company::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:#0B1A2B;border-block:1px solid #24486A}
+.company .ch{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin:0}
+.company::before{display:none}
+.company h2{font-size:clamp(1.8rem,9.6vw,7rem);max-width:100%;text-transform:none}
+.company .lead{color:var(--text);font-size:clamp(1.2rem,2.4vw,1.6rem);line-height:1.4;max-width:34em;text-wrap:pretty}
+.aud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,80px)}
+.aud h3{color:var(--k);font-size:clamp(1.6rem,3vw,2.2rem);padding-bottom:16px;border-bottom:2px solid var(--k)}
+.aud dl{margin:0}
+.aud dt{margin-top:22px;font-family:var(--display);font-weight:700;font-size:1.25rem;line-height:1.2}
+.aud dd{margin:8px 0 0;color:var(--soft);max-width:48ch}
+@media (max-width:900px){.hud .clock{display:none}}
+@media (max-width:700px){.aud{grid-template-columns:minmax(0,1fr)}}
+
+/* 06 codec */
 .codec{--edge:linear-gradient(120deg,var(--cyan),var(--violet))}
 .codec .in{display:flex;flex-direction:column;gap:22px;background:linear-gradient(180deg,#07121C,var(--panel))}
 .codec-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:stretch}
@@ -425,7 +440,7 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
 .tune button:active{transform:scale(.94)}
 .tune button[aria-pressed="true"]{background:var(--cyan);color:#04161D;font-weight:700}
 
-/* 06 open channel */
+/* 07 open channel */
 .marquee-clip{overflow:hidden;margin-inline:calc(clamp(16px,4vw,48px)*-1)}
 .marquee{transform:skewY(-2deg);will-change:transform}
 .marquee div{display:flex;width:max-content;animation:run 22s linear infinite;will-change:transform}
@@ -482,13 +497,13 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
   <div class="hud-row">
     <span style="white-space:nowrap"><b>KL</b><span class="clock"> // Operator file</span></span>
     <span id="chapter">00 // Uplink</span>
-    <nav class="nav" aria-label="Site"><a class="on" href="#top">Home</a><a class="hide-s" href="#projects">Work</a><a class="hide-s" href="#codec">Letters</a><a href="#channel">Contact</a><a class="hire" href="hire-me.html">Hire me</a></nav>
+    <nav class="nav" aria-label="Site"><a class="on" href="#top">Home</a><a class="hide-s" href="#projects">Work</a><a class="hide-s" href="#company">Company</a><a class="hide-s" href="#codec">Letters</a><a href="#channel">Contact</a><a class="hire" href="hire-me.html">Hire me</a></nav>
     <span class="right"><span class="clock">Ottawa <b id="clock">--:--:--</b></span><span>Sync <b id="pct">000</b>%</span></span>
   </div>
   <div class="bar"><i id="prog"></i></div>
 </div>
 <nav class="rail" aria-label="Chapters">
-  <a href="#top" title="Uplink" aria-label="Uplink"></a><a href="#loadout" title="Loadout" aria-label="Loadout"></a><a href="#log" title="Mission log" aria-label="Mission log"></a><a href="#results" title="Confirmed results" aria-label="Confirmed results"></a><a href="#projects" title="Projects" aria-label="Projects"></a><a href="#codec" title="Codec" aria-label="Codec"></a><a href="#channel" title="Open channel" aria-label="Open channel"></a>
+  <a href="#top" title="Uplink" aria-label="Uplink"></a><a href="#loadout" title="Loadout" aria-label="Loadout"></a><a href="#log" title="Mission log" aria-label="Mission log"></a><a href="#results" title="Confirmed results" aria-label="Confirmed results"></a><a href="#projects" title="Projects" aria-label="Projects"></a><a href="#company" title="Company" aria-label="Company"></a><a href="#codec" title="Codec" aria-label="Codec"></a><a href="#channel" title="Open channel" aria-label="Open channel"></a>
 </nav>
 
 <header class="hero" id="top" data-ch="00 // Uplink">
@@ -658,8 +673,26 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
   </div>
 </section>
 
-<section class="chapter" id="codec" data-ch="05 // Codec" style="--c:var(--cyan)">
-  <div class="ch"><span class="num" aria-hidden="true">05</span><div class="t"><span class="kick"><span class="kt">Chapter 05 // Codec</span></span><h2>Incoming transmissions</h2></div></div>
+<section class="chapter company" id="company" data-ch="05 // Company">
+  <div class="ch"><span class="kick"><span class="kt">Chapter 05 // My company</span></span><h2>LeBlancSoftwareSolutions</h2></div>
+  <p class="lead" data-r>My new agentic AI company, working with businesses and homeowners on automation and AI that runs locally.</p>
+  <div class="aud" data-stagger>
+    <div style="--k:var(--cyan)"><h3>For businesses</h3>
+      <dl>
+        <dt>Agentic AI</dt><dd>Agents that plan, use tools and finish multi-step work, for jobs like back-office tasks, data gathering and reports.</dd>
+        <dt>Local AI</dt><dd>Models fine-tuned on your company's own data and run on site, so sensitive information stays in the building.</dd>
+      </dl></div>
+    <div style="--k:var(--amber)"><h3>For homeowners</h3>
+      <dl>
+        <dt>Home automation</dt><dd>The devices in your home set up to work together, so everyday routines run on their own.</dd>
+        <dt>Local AI</dt><dd>AI that runs on hardware in your own home, so your household's data stays with you.</dd>
+      </dl></div>
+  </div>
+  <div class="cta" data-r><a class="btn" href="hire-me.html#brief">Start a project</a><a class="btn ghost" href="https://www.leblancsoftwaresolutions.com" target="_blank" rel="noopener">Visit company site</a></div>
+</section>
+
+<section class="chapter" id="codec" data-ch="06 // Codec" style="--c:var(--cyan)">
+  <div class="ch"><span class="num" aria-hidden="true">06</span><div class="t"><span class="kick"><span class="kt">Chapter 06 // Codec</span></span><h2>Incoming transmissions</h2></div></div>
   <p class="narr" data-r>Three letters of recommendation, on an open frequency. Tune to hear each one.</p>
   <div data-r><div class="codec cut"><div class="in">
     <div class="codec-top">
@@ -676,8 +709,8 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
   </div></div></div>
 </section>
 
-<section class="chapter" id="channel" data-ch="06 // Open channel" style="--c:var(--pink)">
-  <div class="ch"><span class="num" aria-hidden="true">06</span><div class="t"><span class="kick"><span class="kt">Chapter 06 // Open channel</span></span><h2>Next mission: yours</h2></div></div>
+<section class="chapter" id="channel" data-ch="07 // Open channel" style="--c:var(--pink)">
+  <div class="ch"><span class="num" aria-hidden="true">07</span><div class="t"><span class="kick"><span class="kt">Chapter 07 // Open channel</span></span><h2>Next mission: yours</h2></div></div>
   <div class="marquee-clip" aria-hidden="true"><div class="marquee"><div><span>Open channel</span><span>Open channel</span><span>Open channel</span><span>Open channel</span></div></div></div>
   <div class="channel" data-r>
     <p class="narr">Briefing complete. If you have a question or a project to discuss, send the coordinates.</p>
@@ -688,7 +721,7 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
 
 <footer class="end mono">
   <div class="cols">
-    <div class="col"><b>Operator file</b><a href="index.html#loadout">Loadout</a><a href="index.html#log">Mission log</a><a href="index.html#results">Results</a><a href="index.html#projects">Projects</a><a href="index.html#codec">Recommendations</a></div>
+    <div class="col"><b>Operator file</b><a href="index.html#loadout">Loadout</a><a href="index.html#log">Mission log</a><a href="index.html#results">Results</a><a href="index.html#projects">Projects</a><a href="index.html#company">Company</a><a href="index.html#codec">Recommendations</a></div>
     <div class="col"><b>Work with me</b><a class="hire" href="hire-me.html">Hire me</a><a href="hire-me.html#services">Services</a><a href="hire-me.html#process">Process</a><a href="hire-me.html#brief">Send a brief</a></div>
     <div class="col"><b>Contact</b><a href="mailto:kyle.leblanc88@gmail.com">kyle.leblanc88@gmail.com</a><a href="https://www.leblancsoftwaresolutions.com" target="_blank" rel="noopener">LeBlancSoftwareSolutions.com</a><span>Ottawa, Canada // Remote friendly</span></div>
   </div>
