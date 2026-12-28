@@ -222,14 +222,38 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
 <section class="chapter" id="overview" data-ch="01 // Overview" style="--c:var(--cyan)">
   <div class="ch"><span class="num" aria-hidden="true">01</span><div class="t"><span class="kick">Chapter 01 // Overview</span><h2>One platform for sneaker consignment</h2></div></div>
   <div class="prose">
-    <p>Trace is an all-in-one platform for sneaker consignment, built at Habit App Inc. by a remote team across Canada. Stores use it to manage their inventory, orders, consigners and payouts, and to stay in sync with Shopify.</p>
+    <p>Trace is an all-in-one platform for sneaker consignment, built at Habit App Inc. by a remote team across Canada. Brick-and-mortar stores in New York, Spain and elsewhere around the world pay to run their consignment business on it.</p>
     <p>I joined in September 2022 as a junior engineer and worked across the whole stack, from the React interface to the queueing and database layers. <strong>Along the way I led the project for a stretch.</strong></p>
   </div>
   <figure class="figure wide"><div class="cut"><div class="in"><img src="img/trace-inventory-search.jpg" width="1326" height="160" alt="Trace inventory search with filters for status, location, consigner, options, print state and box condition" loading="lazy" decoding="async"></div></div><figcaption>Inventory search in Trace, with its filters and sorting.</figcaption></figure>
 </section>
 
-<section class="chapter" id="role" data-ch="02 // My role" style="--c:var(--pink)">
-  <div class="ch"><span class="num" aria-hidden="true">02</span><div class="t"><span class="kick">Chapter 02 // My role</span><h2>One posting, three ranks</h2></div></div>
+<section class="chapter" id="platform" data-ch="02 // The platform" style="--c:var(--pink)">
+  <div class="ch"><span class="num" aria-hidden="true">02</span><div class="t"><span class="kick">Chapter 02 // The platform</span><h2>Two sides, one system</h2></div></div>
+  <div class="prose">
+    <p>Consignment has two sides. A consignor hands a store their shoes to sell, the store takes a cut of the sale, and the consignor gets paid. We built Trace to work for both.</p>
+  </div>
+  <div class="grid">
+    <article class="card" style="--k:var(--cyan)"><div class="cut"><div class="in">
+      <div class="id"><span>Side 01</span><b>Business</b></div>
+      <h3>For the store</h3>
+      <p>One place to manage inventory, orders, consignors and payouts, in sync with Shopify.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--pink)"><div class="cut"><div class="in">
+      <div class="id"><span>Side 02</span><b>People</b></div>
+      <h3>For the consignor</h3>
+      <p>A profile of their own, and a way to give stores shoes to sell for them.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--amber)"><div class="cut"><div class="in">
+      <div class="id"><span>Both</span><b>Money</b></div>
+      <h3>Automated payouts</h3>
+      <p>We built automated payouts, so consignors are sent their money automatically.</p>
+    </div></div></article>
+  </div>
+</section>
+
+<section class="chapter" id="role" data-ch="03 // My role" style="--c:var(--amber)">
+  <div class="ch"><span class="num" aria-hidden="true">03</span><div class="t"><span class="kick">Chapter 03 // My role</span><h2>One posting, three ranks</h2></div></div>
   <div class="grid">
     <article class="card" style="--k:var(--cyan)"><div class="cut"><div class="in">
       <div class="id"><span>Rank 01</span><b>From Sep 2022</b></div>
@@ -249,8 +273,8 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
   </div>
 </section>
 
-<section class="chapter" id="challenges" data-ch="03 // Challenges" style="--c:var(--amber)">
-  <div class="ch"><span class="num" aria-hidden="true">03</span><div class="t"><span class="kick">Chapter 03 // Challenges</span><h2>Five problems worth solving</h2></div></div>
+<section class="chapter" id="challenges" data-ch="04 // Challenges" style="--c:var(--violet)">
+  <div class="ch"><span class="num" aria-hidden="true">04</span><div class="t"><span class="kick">Chapter 04 // Challenges</span><h2>Five problems worth solving</h2></div></div>
   <div class="cases">
     <article class="card" style="--k:var(--cyan)"><div class="cut"><div class="in">
       <div class="id"><span>Challenge 01</span><b>Performance</b></div>
@@ -280,8 +304,8 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
   </div>
 </section>
 
-<section class="chapter" id="results" data-ch="04 // Results" style="--c:var(--violet)">
-  <div class="ch"><span class="num" aria-hidden="true">04</span><div class="t"><span class="kick">Chapter 04 // Results</span><h2>What changed in production</h2></div></div>
+<section class="chapter" id="results" data-ch="05 // Results" style="--c:var(--yellow)">
+  <div class="ch"><span class="num" aria-hidden="true">05</span><div class="t"><span class="kick">Chapter 05 // Results</span><h2>What changed in production</h2></div></div>
   <div class="stats">
     <div class="stat" style="--k:var(--cyan)"><div class="cut" style="--edge:linear-gradient(140deg,var(--cyan),var(--line) 55%)"><div class="in"><b>99%</b><span>better server performance, with heavy jobs moved to background queues</span></div></div></div>
     <div class="stat" style="--k:var(--pink)"><div class="cut" style="--edge:linear-gradient(140deg,var(--pink),var(--line) 55%)"><div class="in"><b>50%+</b><span>faster page loads, with repeated database requests removed</span></div></div></div>
@@ -289,14 +313,14 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
   </div>
 </section>
 
-<section class="chapter" id="team" data-ch="05 // Beyond the code" style="--c:var(--yellow)">
-  <div class="ch"><span class="num" aria-hidden="true">05</span><div class="t"><span class="kick">Chapter 05 // Beyond the code</span><h2>Making the team faster too</h2></div></div>
+<section class="chapter" id="team" data-ch="06 // Beyond the code" style="--c:var(--cyan)">
+  <div class="ch"><span class="num" aria-hidden="true">06</span><div class="t"><span class="kick">Chapter 06 // Beyond the code</span><h2>Making the team faster too</h2></div></div>
   <p class="narr">Part of the job was leaving the project easier to work on.</p>
   <ul class="next"><li>Documented the entire codebase so new hires got up to speed faster</li><li>Mentored new developers and reviewed their code so they could contribute sooner</li><li>Introduced automated testing to catch bugs before release</li><li>Handled deployments and monitoring for the live platform</li></ul>
 </section>
 
-<section class="chapter" id="reference" data-ch="06 // Reference" style="--c:var(--cyan)">
-  <div class="ch"><span class="num" aria-hidden="true">06</span><div class="t"><span class="kick">Chapter 06 // Reference</span><h2>From my supervisor</h2></div></div>
+<section class="chapter" id="reference" data-ch="07 // Reference" style="--c:var(--pink)">
+  <div class="ch"><span class="num" aria-hidden="true">07</span><div class="t"><span class="kick">Chapter 07 // Reference</span><h2>From my supervisor</h2></div></div>
   <blockquote class="quote"><p>&ldquo;Kyle&rsquo;s ability to learn quickly, embrace challenges, and maintain a strong work ethic make him an outstanding candidate for future employment.&rdquo;</p><footer>Supervisor, Trace Consignment // Habit App Inc.</footer></blockquote>
   <div class="back"><a class="btn ghost" href="discover-tonight.html">Next case study: DiscoverTonight.city</a><a class="btn ghost" href="index.html#projects">Back to all projects</a></div>
 </section>

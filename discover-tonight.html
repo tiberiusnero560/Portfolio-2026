@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="DiscoverTonight.city: a nightlife discovery platform where people share what a venue is really like tonight, from the line to the price of a pint.">
+<meta name="description" content="DiscoverTonight.city: how Kyle LeBlanc built a nightlife platform for venues, learned the freshest information comes from guests, and rebuilt it around them.">
 <meta name="theme-color" content="#04050C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -180,7 +180,7 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
 .case dt{font-family:var(--mono);font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--k);padding-top:.3em}
 .case dd{margin:0;color:var(--soft);font-size:1rem}
 .cases{display:grid;gap:18px}
-@media (max-width:620px){.case{grid-template-columns:minmax(0,1fr);gap:4px}.case dd{margin-bottom:10px}}
+@media (max-width:620px){.figure.wide{display:none}.case{grid-template-columns:minmax(0,1fr);gap:4px}.case dd{margin-bottom:10px}}
 .quote{margin:0;display:flex;flex-direction:column;gap:14px;max-width:44ch}
 .quote p{font-size:clamp(1.25rem,2.6vw,1.7rem);line-height:1.4;color:#D9F9FF}
 .quote footer{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;color:var(--dim)}
@@ -211,8 +211,8 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
       <div class="role">Nightlife discovery platform <i>//</i> Case study</div>
     </div>
     <div class="brief">
-      <dl class="facts"><dt>Type</dt><dd>Product</dd><dt>Runs in</dt><dd>The browser, no app to download</dd><dt>Price</dt><dd>Free to use</dd><dt>Status</dt><dd>Active</dd></dl>
-      <ul class="tags"><li>Prices</li><li>Cover charge</li><li>The vibe</li><li>Line length</li></ul>
+      <dl class="facts"><dt>Role</dt><dd>Founder and CTO</dd><dt>Runs in</dt><dd>The browser, no app to download</dd><dt>Price</dt><dd>Free for guests</dd><dt>Status</dt><dd>Active, newly launched</dd></dl>
+      <ul class="tags"><li>React</li><li>Supabase</li><li>Vercel</li><li>PWA</li><li>MCP</li></ul>
     </div>
   </div>
 </header>
@@ -222,70 +222,113 @@ h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:88%;text-tra
 <section class="chapter" id="overview" data-ch="01 // Overview" style="--c:var(--cyan)">
   <div class="ch"><span class="num" aria-hidden="true">01</span><div class="t"><span class="kick">Chapter 01 // Overview</span><h2>Know before you go</h2></div></div>
   <div class="prose">
-    <p>DiscoverTonight.city is a nightlife discovery platform. People share what a venue is really like tonight: the prices, the cover charge, the vibe and how long the line is, so everyone else knows before they go.</p>
+    <p>DiscoverTonight.city shows what a bar or club is like right now: the line, the crowd, the cover, the music and the price of a pint. The answers come from people who are already inside, each with a confidence score.</p>
+    <p>I founded it because I love a good night out and got tired of planning one through stale listings, venue ads and group-chat guesses.</p>
   </div>
-  <figure class="figure"><div class="cut"><div class="in"><img src="img/discovertonight-home.jpg" width="1500" height="786" alt="DiscoverTonight.city home page with the headline Know before you go and sample reports for wait, cover, music and drink prices" loading="lazy" decoding="async"></div></div><figcaption>The DiscoverTonight.city home page.</figcaption></figure>
+  <figure class="figure"><div class="cut"><div class="in"><img src="img/discovertonight-home.jpg" width="1500" height="786" alt="DiscoverTonight.city home page with the headline Know before you go and example reports for wait, cover, music and drink prices" loading="lazy" decoding="async"></div></div><figcaption>The DiscoverTonight.city home page.</figcaption></figure>
   <div class="back"><a class="btn" href="https://discovertonight.city" target="_blank" rel="noopener">Visit DiscoverTonight.city</a></div>
 </section>
 
 <section class="chapter" id="problem" data-ch="02 // The problem" style="--c:var(--pink)">
-  <div class="ch"><span class="num" aria-hidden="true">02</span><div class="t"><span class="kick">Chapter 02 // The problem</span><h2>Tonight is the hard part</h2></div></div>
-  <div class="prose">
-    <p>A venue&rsquo;s opening hours are easy to look up. What it is like right now is not: whether there is a line, what the cover is, how busy it is and what a drink costs.</p>
-    <p>The people who know are the ones already inside. <strong>The platform is built around getting that answer from them to everyone still deciding.</strong></p>
+  <div class="ch"><span class="num" aria-hidden="true">02</span><div class="t"><span class="kick">Chapter 02 // The problem</span><h2>Every night out starts with a guess</h2></div></div>
+  <div class="grid">
+    <article class="card" style="--k:var(--cyan)"><div class="cut"><div class="in">
+      <div class="id"><span>Source 01</span><b>Directories</b></div>
+      <h3>Listings go stale</h3>
+      <p>Directory pages still show last year&rsquo;s hours and a cover nobody charges anymore.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--pink)"><div class="cut"><div class="in">
+      <div class="id"><span>Source 02</span><b>Venues</b></div>
+      <h3>Posts are ads</h3>
+      <p>A venue&rsquo;s feed tells you how great tonight will be. It will not tell you the line is 45 minutes.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--amber)"><div class="cut"><div class="in">
+      <div class="id"><span>Source 03</span><b>Friends</b></div>
+      <h3>Group chats guess</h3>
+      <p>Nobody knows if anywhere is busy until someone is standing outside.</p>
+    </div></div></article>
   </div>
 </section>
 
-<section class="chapter" id="reports" data-ch="03 // What gets reported" style="--c:var(--amber)">
-  <div class="ch"><span class="num" aria-hidden="true">03</span><div class="t"><span class="kick">Chapter 03 // What gets reported</span><h2>The questions people ask at the door</h2></div></div>
+<section class="chapter" id="challenge" data-ch="03 // The challenge" style="--c:var(--amber)">
+  <div class="ch"><span class="num" aria-hidden="true">03</span><div class="t"><span class="kick">Chapter 03 // The challenge</span><h2>The first version had the wrong reporters</h2></div></div>
+  <div class="prose">
+    <p>I built the first version for venues. Bars got a dashboard to post their live status, specials and events. The data was only as fresh as the last time a busy owner logged in, and nobody updates a listing at 11 pm on a Friday.</p>
+    <p>The people with the most up-to-date view of a bar are not behind the counter. They are in line, on the floor and at the table. <strong>So I rebuilt the product around them.</strong></p>
+  </div>
+  <ol class="flow">
+    <li style="--k:var(--pink)"><div class="cut" style="--edge:linear-gradient(140deg,var(--pink),var(--line) 55%)"><div class="in"><h3>Then</h3><p>Venues were asked to keep their own status current.</p></div></div></li>
+    <li style="--k:var(--cyan)"><div class="cut" style="--edge:linear-gradient(140deg,var(--cyan),var(--line) 55%)"><div class="in"><h3>Now</h3><p>Guests report the wait, crowd, cover, prices, music and vibe, and their reports are combined into one answer.</p></div></div></li>
+    <li style="--k:var(--yellow)"><div class="cut" style="--edge:linear-gradient(140deg,var(--yellow),var(--line) 55%)"><div class="in"><h3>Next</h3><p>Venues add verified details alongside the crowd&rsquo;s, never instead of them. The venue dashboard is built and switched off until enough guests are using a city.</p></div></div></li>
+  </ol>
+</section>
+
+<section class="chapter" id="trust" data-ch="04 // Earning trust" style="--c:var(--violet)">
+  <div class="ch"><span class="num" aria-hidden="true">04</span><div class="t"><span class="kick">Chapter 04 // Earning trust</span><h2>Not just an answer. How sure we are.</h2></div></div>
+  <p class="narr">Anyone can post a wait time, so the hard part of a crowd-reported product is deciding what to believe.</p>
   <div class="grid">
     <article class="card" style="--k:var(--cyan)"><div class="cut"><div class="in">
-      <div class="id"><span>Report</span><b>Wait</b></div>
-      <h3>How long is the line?</h3>
-      <p>An estimated wait, so you know before you leave.</p>
+      <div class="id"><span>Rule 01</span><b>Confidence</b></div>
+      <h3>Every answer is scored</h3>
+      <p>The score weighs how many people reported, whether they agree and how recent the reports are. One old report is shown as low confidence.</p>
     </div></div></article>
     <article class="card" style="--k:var(--pink)"><div class="cut"><div class="in">
-      <div class="id"><span>Report</span><b>Cover</b></div>
-      <h3>What does it cost to get in?</h3>
-      <p>The cover charge people are paying tonight.</p>
+      <div class="id"><span>Rule 02</span><b>Presence</b></div>
+      <h3>Live means you are there</h3>
+      <p>Reports on the wait, crowd and cover only count from within about 150 m of the venue.</p>
     </div></div></article>
     <article class="card" style="--k:var(--amber)"><div class="cut"><div class="in">
-      <div class="id"><span>Report</span><b>Crowd</b></div>
-      <h3>How busy is it?</h3>
-      <p>A quick read on the room.</p>
+      <div class="id"><span>Rule 03</span><b>Fairness</b></div>
+      <h3>One person, one vote</h3>
+      <p>Your latest answer replaces your last one, and accounts that keep reporting nonsense count for less.</p>
     </div></div></article>
     <article class="card" style="--k:var(--violet)"><div class="cut"><div class="in">
-      <div class="id"><span>Report</span><b>Music</b></div>
-      <h3>What is on?</h3>
-      <p>The music, and what is happening tonight.</p>
+      <div class="id"><span>Rule 04</span><b>Freshness</b></div>
+      <h3>Live reports fade</h3>
+      <p>They expire after a couple of hours, so tonight never shows last Saturday&rsquo;s news.</p>
     </div></div></article>
     <article class="card" style="--k:var(--yellow)"><div class="cut"><div class="in">
-      <div class="id"><span>Report</span><b>Prices</b></div>
-      <h3>What is a drink?</h3>
-      <p>Prices for things like a pint of draft or a house cocktail.</p>
+      <div class="id"><span>Rule 05</span><b>Privacy</b></div>
+      <h3>Your location stays yours</h3>
+      <p>It is checked only when you report live or use Meet Tonight, and it is never shown to anyone.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--cyan)"><div class="cut"><div class="in">
+      <div class="id"><span>Rule 06</span><b>Effort</b></div>
+      <h3>Two taps to report</h3>
+      <p>Reporting has to be quick enough to do in the middle of a night out.</p>
     </div></div></article>
   </div>
 </section>
 
-<section class="chapter" id="design" data-ch="04 // Design choices" style="--c:var(--violet)">
-  <div class="ch"><span class="num" aria-hidden="true">04</span><div class="t"><span class="kick">Chapter 04 // Design choices</span><h2>Easy to report, easier to trust</h2></div></div>
+<section class="chapter" id="built" data-ch="05 // What I built" style="--c:var(--yellow)">
+  <div class="ch"><span class="num" aria-hidden="true">05</span><div class="t"><span class="kick">Chapter 05 // What I built</span><h2>More than a listings page</h2></div></div>
   <div class="grid">
     <article class="card" style="--k:var(--cyan)"><div class="cut"><div class="in">
-      <div class="id"><span>Choice 01</span><b>Trust</b></div>
-      <h3>A confidence score on every answer</h3>
-      <p>Reports come from people, so each answer shows how many reports stand behind it and how confident the platform is in it.</p>
+      <div class="id"><span>Feature 01</span><b>AI</b></div>
+      <h3>Ask your AI assistant</h3>
+      <p>A read-only MCP server lets ChatGPT, Claude and other assistants look up venues directly, with no account or key. Answers link back to each venue page.</p>
     </div></div></article>
     <article class="card" style="--k:var(--pink)"><div class="cut"><div class="in">
-      <div class="id"><span>Choice 02</span><b>Effort</b></div>
-      <h3>Two taps to report</h3>
-      <p>Reporting takes two taps, quick enough to do in the middle of a night out.</p>
+      <div class="id"><span>Feature 02</span><b>Groups</b></div>
+      <h3>Join a Night</h3>
+      <p>Pick a venue, a group size and a vibe, and let other groups ask to join.</p>
     </div></div></article>
     <article class="card" style="--k:var(--amber)"><div class="cut"><div class="in">
-      <div class="id"><span>Choice 03</span><b>Access</b></div>
-      <h3>Nothing to install</h3>
-      <p>It is free and runs in the browser, with no app to download.</p>
+      <div class="id"><span>Feature 03</span><b>People</b></div>
+      <h3>Meet Tonight</h3>
+      <p>See who else at the same venue is up for meeting. If both say yes, they go and say hi in person.</p>
+    </div></div></article>
+    <article class="card" style="--k:var(--violet)"><div class="cut"><div class="in">
+      <div class="id"><span>Feature 04</span><b>Venues</b></div>
+      <h3>Venue dashboard</h3>
+      <p>Live status, prices and specials, events and hours, reservations, guest lists and a guest CRM, ready for when venues join.</p>
     </div></div></article>
   </div>
+</section>
+
+<section class="chapter" id="status" data-ch="06 // Status" style="--c:var(--cyan)">
+  <div class="ch"><span class="num" aria-hidden="true">06</span><div class="t"><span class="kick">Chapter 06 // Status</span><h2>Newly launched</h2></div></div>
+  <p class="narr">The guest side is live and free. The work now is getting the first reports in each city, because every report makes the answers better for the next person.</p>
   <div class="back"><a class="btn ghost" href="second-brain.html">Next case study: Second Brain</a><a class="btn ghost" href="index.html#projects">Back to all projects</a></div>
 </section>
 
